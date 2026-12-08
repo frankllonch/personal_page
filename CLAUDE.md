@@ -26,6 +26,17 @@ All copy lives in two files; edit these and nothing else to change what the page
 - `lib/data.ts` — `site` (statement, facts, links), `works`, `education`
 - `lib/projects.ts` — the project boxes (title, description, link, year, tags, status)
 
+### Project detail pages
+
+A project gets its own page at `/projects/<slug>` when a file in `lib/details/` describes it:
+
+- `lib/details/types.ts` — the page is data: a hero plus a list of blocks (`stats`, `pipeline`, `layers`, `mindmap`, `custom`)
+- `lib/details/<project>.ts` — one file per project; register it in `lib/details/index.ts`. Its box on the home page then links to the page instead of the external link
+- `app/projects/[slug]/page.tsx` draws it; `components/detail/` holds one component per block type (`blocks.tsx` maps type to component), `app/projects/detail.css` their styles
+- One-off pieces for a single project (e.g. `review-demo.tsx`) are `custom` blocks, registered in `components/detail/blocks.tsx`
+- Motion here is allowed beyond the home page's rule: canvas dots in the pipeline and a CSS 3D stack, both paused off screen and still under `prefers-reduced-motion`. No new dependencies
+- Client work stays anonymous: no client, supplier or product names, and simulated numbers are labelled as simulated
+
 ### Components
 
 - `app/page.tsx` — the single page: statement, Projects, Experience, Education, Contact

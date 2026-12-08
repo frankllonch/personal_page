@@ -1,4 +1,6 @@
+import Link from "next/link";
 import ScrambledText from "@/components/wierdtext";
+import { hasDetail } from "@/lib/details";
 import type { Project } from "@/lib/projects";
 
 const STATUS: Record<NonNullable<Project["status"]>, string> = {
@@ -6,10 +8,13 @@ const STATUS: Record<NonNullable<Project["status"]>, string> = {
   upcoming: "Upcoming",
 };
 
-/** One project in the hairline grid. */
+/** One project in the hairline grid. It opens the project's own page when it has one, its link otherwise. */
 export default function ProjectBox({ project, index }: { project: Project; index: number }) {
+  const detail = hasDetail(project.slug);
+  const Box = detail ? Link : "a";
+  const to = detail ? { href: `/projects/${project.slug}` } : { href: project.link, target: "_blank", rel: "noopener noreferrer" };
   return (
-    <a href={project.link} target="_blank" rel="noopener noreferrer" className="box">
+    <Box {...to} className="box">
       <div className="flex items-baseline justify-between label soft">
         <span>{String(index + 1).padStart(2, "0")}</span>
         <span>{project.status ? STATUS[project.status] : project.year}</span>
@@ -22,8 +27,8 @@ export default function ProjectBox({ project, index }: { project: Project; index
       <p className="text-[15px] leading-snug max-w-[34ch]">{project.description}</p>
       <div className="mt-auto pt-6 flex items-end justify-between gap-4 label soft">
         <span>{project.tags.join("  ·  ")}</span>
-        <span aria-hidden="true" className="box-arrow">↗</span>
+        <span aria-hidden="true" className="box-arrow">{detail ? "→" : "↗"}</span>
       </div>
-    </a>
+    </Box>
   );
 }

@@ -1,0 +1,344 @@
+/*
+ * Project detail pages. Same sheet as the rest of the site: two inks,
+ * hairlines, no corners. One block of rules per component in
+ * components/detail.
+ */
+
+/* ── Pipeline ─────────────────────────────────────────────────────────── */
+
+/* Narrow: a column. Each node is a gutter the dots run down, and its text. */
+.pipe {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.pipe-node {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.pipe-track {
+  grid-row: 1 / span 2;
+  border-right: 1px solid var(--color-line);
+  transition: background-color 0.18s ease;
+}
+
+.pipe-node[data-active] .pipe-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pipe-body {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.pipe-stage {
+  cursor: pointer;
+}
+
+.pipe-stage:focus-visible {
+  outline: 1px solid var(--color-ink);
+  outline-offset: -1px;
+}
+
+.pipe-label {
+  display: block;
+  margin: 0.5rem 0 0.15rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.pipe-inline {
+  display: none;
+}
+
+.pipe-node[data-active] .pipe-inline {
+  display: block;
+}
+
+.pipe-exits:empty {
+  display: none;
+}
+
+.pipe-exit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.pipe-exit-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--color-ink);
+}
+
+.pipe-io {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pipe-out {
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipe [data-count] {
+  font-variant-numeric: tabular-nums;
+}
+
+.pipe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pipe-panel {
+  display: none;
+}
+
+/* Wide: a row. The track is a strip across the top of every node. */
+@media (min-width: 1024px) {
+  .pipe {
+    grid-template-columns: minmax(4.5rem, 0.6fr) repeat(var(--pipe-n), minmax(0, 1fr)) minmax(4.5rem, 0.6fr);
+  }
+
+  .pipe-node {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pipe-track {
+    height: 7.5rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .pipe-node[data-active] .pipe-inline {
+    display: none;
+  }
+
+  .pipe-exits,
+  .pipe-exits:empty {
+    display: block;
+    margin-top: auto;
+    min-height: 3.6rem;
+  }
+
+  .pipe-io {
+    flex-direction: column;
+  }
+
+  .pipe-panel {
+    display: grid;
+    grid-template-columns: 5rem 11rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    min-height: 6rem;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    border-top: 0;
+  }
+}
+
+/* ── Layers ───────────────────────────────────────────────────────────── */
+
+.layers-pad {
+  --size: min(58vw, 20rem);
+  --gap: calc(var(--size) * 0.2);
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--size) * 2.1);
+  overflow: hidden;
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.layers-pad:active {
+  cursor: grabbing;
+}
+
+.layers-stack {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  transform-style: preserve-3d;
+  transform: rotateX(60deg) rotateZ(-42deg);
+}
+
+.layers-plane {
+  position: absolute;
+  inset: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-ink);
+  background-color: rgba(0, 0, 0, 0.78);
+  transform: translateZ(calc(((var(--layers-n) - 1) / 2 - var(--i)) * var(--gap)));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.layers-plane[data-active] {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateZ(calc(((var(--layers-n) - 1) / 2 - var(--i)) * var(--gap) + var(--gap) * 0.45));
+}
+
+.layers-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+}
+
+.layers-rows {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 100% 10%;
+}
+
+.layers-dots {
+  background-image: radial-gradient(var(--color-ink-soft) 1.2px, transparent 1.6px);
+  background-size: 10% 10%;
+}
+
+.layers-diag {
+  background-image: repeating-linear-gradient(45deg, var(--color-line) 0 1px, transparent 1px 12px);
+}
+
+.layers-cross {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 50% 33.34%;
+}
+
+.layers-solid {
+  background-color: rgba(60, 60, 60, 0.9);
+}
+
+.layers-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+li:last-child > .layers-item {
+  border-bottom: 0;
+}
+
+.layers-item[data-active],
+.layers-item:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.layers-item[data-active] .soft,
+.layers-item:focus-visible .soft {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Mind map ─────────────────────────────────────────────────────────── */
+
+.mm-edge {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 1;
+}
+
+.mm-node {
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+}
+
+.mm-label {
+  fill: var(--color-ink);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.mm-leaf {
+  fill: var(--color-ink-soft);
+  font-size: 14px;
+}
+
+.mm-centre {
+  fill: var(--color-paper);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+
+.mm-branch {
+  transition: opacity 0.2s ease;
+}
+
+.mm-branch[data-dim] {
+  opacity: 0.25;
+}
+
+.mm-branch:hover .mm-edge {
+  stroke: var(--color-ink);
+}
+
+.mm-branch:hover .mm-leaf {
+  fill: var(--color-ink);
+}
+
+.mm-branch:hover .mm-node {
+  fill: var(--color-ink);
+}
+
+/* ── Buttons inside demos ─────────────────────────────────────────────── */
+
+.demo-btn {
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  background: none;
+  border: 1px solid var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.demo-btn:hover,
+.demo-btn:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layers-plane,
+  .mm-branch {
+    transition: none;
+  }
+}
