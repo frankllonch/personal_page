@@ -40,9 +40,8 @@ export const projects: readonly Project[] = [
     description:
       "Final degree project with Ocean Ecostructures: cloud analytics and AI over biodiversity data from artificial reefs.",
     link: "https://oceanecostructures.com/",
-    year: "2025 —",
+    year: "2025 — 2026",
     tags: ["Cloud", "AI", "Ecology"],
-    status: "upcoming",
   },
   {
     slug: "ticketator",
