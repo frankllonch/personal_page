@@ -16,6 +16,26 @@ export const site = {
     { label: "Now", value: "AI consulting for SMEs (PYMEs) and web design for creatives and artists" },
     { label: "Open to", value: "Freelance AI consulting and web design projects" },
   ],
+  /** Under the facts: what I can do, grouped, and the languages I speak. */
+  skills: [
+    {
+      label: "AI & data",
+      items: ["Python", "Machine learning", "Deep learning", "LLMs & RAG", "Time series", "pandas", "Data pipelines", "Statistics", "Optimisation"],
+    },
+    {
+      label: "Web",
+      items: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP", "Framer Motion", "WebGL shaders", "WordPress", "Django", "Streamlit"],
+    },
+    {
+      label: "Automation",
+      items: ["n8n", "Firebase", "Excel & PDF parsing", "Odoo integrations", "Cloud analytics"],
+    },
+    {
+      label: "Design & art",
+      items: ["Web design", "UI design", "Animation", "Motion design", "Illustration", "Painting", "Creative coding"],
+    },
+  ],
+  languages: ["Catalan", "Spanish", "English", "Portuguese"],
   email: "llonchfrank@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/frankllonch" },

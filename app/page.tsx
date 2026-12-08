@@ -30,6 +30,23 @@ export default function Home() {
             </div>
           ))}
         </dl>
+        <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+          <div className="rule pt-2 col-span-2 lg:col-span-3">
+            <dt className="label soft">Skills</dt>
+            <dd className="mt-1 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-snug">
+              {site.skills.map((g) => (
+                <p key={g.label}>
+                  <span className="soft">{g.label}: </span>
+                  {g.items.join(" · ")}
+                </p>
+              ))}
+            </dd>
+          </div>
+          <div className="rule pt-2 col-span-2 lg:col-span-1">
+            <dt className="label soft">Languages</dt>
+            <dd className="mt-1 text-[15px] leading-snug">{site.languages.join(" · ")}</dd>
+          </div>
+        </dl>
       </section>
 
       {/* PROJECTS */}
