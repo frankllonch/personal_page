@@ -8,12 +8,12 @@ export const site = {
   signature: "frank",
   /** The big statement at the top: who, where, what — in three sentences. */
   statement:
-    "Hello world, welcome to the best and most accurate website about me out there. I am Frank, a mathematical engineer in Barcelona who helps small and medium businesses put AI to work, and who designs websites for artists that do justice to what they make. I like problems that start messy and end as something you can actually run: an assistant, a pipeline, a site. If you have one of those, write to me and let's build it together.",
+    "Hello world, welcome to the best and most accurate website about me out there. I am Frank, a mathematical engineer in Barcelona who helps small and medium businesses (PYMEs) put AI to work, and who designs websites for creatives and artists. I like problems that start messy and end as something you can actually run: an assistant, a pipeline, a site. If you have one of those, write to me and let's build it together.",
   /** Short facts under the statement. */
   facts: [
     { label: "Based", value: "Barcelona" },
     { label: "Studied", value: "BSc Mathematical Engineering, UAX" },
-    { label: "Now", value: "AI consulting for SMEs and web design for artists" },
+    { label: "Now", value: "AI consulting for SMEs (PYMEs) and web design for creatives and artists" },
     { label: "Open to", value: "Freelance AI consulting and web design projects" },
   ],
   email: "llonchfrank@gmail.com",
