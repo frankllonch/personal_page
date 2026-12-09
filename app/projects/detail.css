@@ -384,3 +384,396 @@ li:last-child > .layers-item {
     transition: none;
   }
 }
+
+/* ── Tariff flow (Tariff Generator) ───────────────────────────────────── */
+
+.tflow-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.tflow-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.tflow-out {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tflow-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  transition: opacity 0.4s ease, border-color 0.4s ease;
+}
+
+.tflow-tile[data-dim] {
+  opacity: 0.4;
+}
+
+.tflow-list {
+  justify-content: space-between;
+}
+
+.tflow-price {
+  display: block;
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tflow-list[data-lit] .tflow-price {
+  color: var(--accent);
+}
+
+.tflow-grid {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(4, 7px);
+  gap: 2px;
+}
+
+.tflow-grid i {
+  width: 7px;
+  height: 7px;
+  background: var(--color-line);
+  transition: background-color 0.4s ease;
+}
+
+.tflow-grid i[data-flag="bad"] {
+  background: var(--tone-bad);
+}
+
+.tflow-grid i[data-flag="wait"] {
+  background: var(--tone-wait);
+}
+
+.tflow-grid i[data-flag="ok"] {
+  background: var(--accent);
+}
+
+.tflow-wires {
+  display: none;
+}
+
+.tflow-book {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  transition: border-color 0.4s ease, background-color 0.4s ease;
+}
+
+.tflow-book[data-lit] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.tflow-zero {
+  font-weight: 900;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tflow-book[data-lit] .tflow-zero {
+  color: var(--accent);
+}
+
+.tflow-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  opacity: 0.25;
+  transition: opacity 0.4s ease;
+}
+
+.tflow-book[data-lit] .tflow-tabs {
+  opacity: 1;
+}
+
+.tflow-tabs span {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--color-line);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tflow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.tflow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tflow-step-label {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tflow-step[data-done] .tflow-step-label {
+  color: var(--accent);
+}
+
+.tflow-step[data-active],
+.tflow-step:focus-visible {
+  background: var(--accent);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.tflow-step[data-active] .soft,
+.tflow-step:focus-visible .soft {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.tflow-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  min-height: 9rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-top: 0;
+}
+
+.tflow-panel-title {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .tflow-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tflow-map {
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, 0.45fr) minmax(0, 1.1fr) minmax(3rem, 0.45fr) minmax(0, 1fr);
+    gap: 0;
+    min-height: 26rem;
+  }
+
+  .tflow-col {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  .tflow-wires {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tflow-wires path {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    transition: stroke 0.4s ease;
+  }
+
+  .tflow-wires[data-lit] path {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    animation: tflow-run 0.9s linear infinite;
+  }
+
+  .tflow-steps {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .tflow-panel {
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    min-height: 6rem;
+  }
+}
+
+@keyframes tflow-run {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+/* ── Tariff demo (Tariff Generator) ───────────────────────────────────── */
+
+.tdemo-sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tdemo-sheet th,
+.tdemo-sheet td {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+}
+
+.tdemo-sheet th {
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.tdemo-sheet td:last-child {
+  padding: 0;
+  width: 7rem;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.tdemo-sheet input {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.tdemo-sheet input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tdemo-levels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tdemo-levels button {
+  padding: 0.8rem 0.25rem;
+  font-weight: 700;
+  font-size: 13px;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.tdemo-levels button:last-child {
+  border-right: 0;
+}
+
+.tdemo-levels button[data-active],
+.tdemo-levels button:hover,
+.tdemo-levels button:focus-visible {
+  background: var(--accent);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.tdemo-card {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.5rem 0.9rem;
+  align-items: start;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-line);
+  transition: opacity 0.2s ease;
+}
+
+.tdemo-card[data-off] > :not(.tdemo-tick) {
+  opacity: 0.3;
+}
+
+.tdemo-photo {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--color-line);
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+  padding: 0.5rem;
+}
+
+.tdemo-nophoto {
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  border-style: dashed;
+  border-color: var(--tone-wait);
+  color: var(--tone-wait);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.tdemo-tick {
+  grid-column: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.tdemo-tick input {
+  accent-color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .tdemo-levels button {
+    font-size: 15px;
+  }
+
+  .tdemo-card {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  }
+
+  .tdemo-tick {
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tflow-wires[data-lit] path {
+    animation: none;
+  }
+
+  .tflow-tile,
+  .tflow-book,
+  .tflow-tabs,
+  .tflow-grid i {
+    transition: none;
+  }
+}

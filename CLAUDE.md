@@ -33,10 +33,10 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 - `lib/details/types.ts` — the page is data: a hero plus a list of blocks (`stats`, `pipeline`, `layers`, `mindmap`, `custom`)
 - `lib/details/<project>.ts` — one file per project; register it in `lib/details/index.ts`. Its box on the home page then links to the page instead of the external link
 - `app/projects/[slug]/page.tsx` draws it; `components/detail/` holds one component per block type (`blocks.tsx` maps type to component), `app/projects/detail.css` their styles
-- One-off pieces for a single project (e.g. `review-demo.tsx`) are `custom` blocks, registered in `components/detail/blocks.tsx`
+- One-off pieces for a single project (e.g. `review-demo.tsx`, `tariff-flow.tsx`, `tariff-demo.tsx`) are `custom` blocks, registered in `components/detail/blocks.tsx`
 - Motion here is allowed beyond the home page's rule: canvas dots in the pipeline and a CSS 3D stack, both paused off screen and still under `prefers-reduced-motion`. No new dependencies
 - Colour lives only here: each project sets one `accent` (title, numbers, buttons, active states, its box on the home page); diagrams add amber for waiting, red for refused, grey for dropped. The page itself stays black with white type
-- Client work stays anonymous: no client, supplier or product names, and simulated numbers are labelled as simulated
+- Client work stays anonymous: no client, supplier or product names, and simulated numbers are labelled as simulated. The one exception is Tariff Generator, which names Let's Pause (not its owner), speaks as e-kro ("we"), and uses invented products in its demo
 
 ### Components
 

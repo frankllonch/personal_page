@@ -25,6 +25,16 @@ export const projects: readonly Project[] = [
     status: "new",
   },
   {
+    slug: "tariff-generator",
+    title: "Tariff Generator",
+    description:
+      "A lighting brand kept its prices in six spreadsheets. Now one Excel and one page make all five price lists, in two languages, with photos.",
+    link: "/projects/tariff-generator",
+    year: "2026",
+    tags: ["Excel", "JavaScript", "Python"],
+    status: "new",
+  },
+  {
     slug: "personal-page",
     title: "This Page",
     description:
