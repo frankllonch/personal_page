@@ -36,12 +36,12 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "ocean-ecostructures-tfg",
-    title: "Marine Sustainability",
+    title: "Biodiversity to Balance Sheet",
     description:
-      "Final degree project with Ocean Ecostructures: cloud analytics and AI over biodiversity data from artificial reefs.",
+      "A model that turns reef biodiversity data into euros, five ways, for ports and marinas. Degree thesis with Ocean Ecostructures.",
     link: "https://oceanecostructures.com/",
     year: "2025 — 2026",
-    tags: ["Cloud", "AI", "Ecology"],
+    tags: ["Python", "Modelling", "Ecology"],
   },
   {
     slug: "ticketator",
