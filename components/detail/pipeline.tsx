@@ -16,9 +16,11 @@ interface Dot {
   /** Sideways offset from the line, -1..1. */
   off: number;
   wait: number;
-  ring: boolean;
+  /** Past the last stage anything leaves at: it will reach the end. */
+  through: boolean;
   /** Set when the dot is leaving the flow, towards an exit chip. */
   exit: string | null;
+  bad: boolean;
 }
 
 const SPAWN_PER_S = 42;
@@ -29,6 +31,9 @@ const REST_MS = 3500;
  * A live flow. Stages are plain HTML in a grid (a row on wide screens, a
  * column on narrow ones); a canvas over them moves dots along whatever
  * positions the stages ended up in, so the layout is the only source of truth.
+ * A dot is white until its fate is known, then takes the colour of that fate:
+ * the project's accent if it will reach the end, amber while it waits on
+ * someone, grey or red when it leaves.
  */
 export default function Pipeline({ block }: { block: PipelineBlock }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -43,6 +48,14 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
     const ctx = cv.getContext("2d");
     if (!ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const css = getComputedStyle(root);
+    const tone = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+    const GO = tone("--accent", "#fff");
+    const WAIT = tone("--tone-wait", "#fff");
+    const BAD = tone("--tone-bad", "#fff");
+    const MUTED = tone("--tone-muted", "rgba(255,255,255,0.45)");
+    const lastExit = block.stages.reduce((last, st, i) => (st.exits?.length ? i : last), -1);
 
     let nodes: Pt[] = [];
     let exits = new Map<string, Pt>();
@@ -96,16 +109,17 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
       const stage = block.stages[s];
       if (stage.pause && Math.random() < stage.pause.share) {
         d.wait = stage.pause.ms * (0.5 + Math.random());
-        d.ring = true;
       }
       let r = Math.random();
       for (let j = 0; j < (stage.exits?.length ?? 0); j++) {
         r -= stage.exits![j].share;
         if (r < 0) {
           d.exit = `${s}-${j}`;
+          d.bad = stage.exits![j].tone === "bad";
           return;
         }
       }
+      if (s >= lastExit) d.through = true;
     };
 
     const step = (dt: number) => {
@@ -114,7 +128,7 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
         while (spawnAcc >= 1 && spawned < block.total) {
           spawnAcc -= 1;
           spawned += 1;
-          dots.push({ seg: 0, t: 0, speed: 0.7 + Math.random() * 0.5, off: Math.random() * 2 - 1, wait: 0, ring: false, exit: null });
+          dots.push({ seg: 0, t: 0, speed: 0.7 + Math.random() * 0.5, off: Math.random() * 2 - 1, wait: 0, through: false, exit: null, bad: false });
         }
       } else if (dots.length === 0) {
         rest += dt;
@@ -169,14 +183,9 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
           y = a.y + (d.speed - 0.95) * 44;
         }
         ctx.beginPath();
-        ctx.arc(x, y, d.ring ? 3 : 2.2, 0, Math.PI * 2);
-        if (d.ring) {
-          ctx.strokeStyle = "#fff";
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = d.exit ? "rgba(255,255,255,0.55)" : "#fff";
-          ctx.fill();
-        }
+        ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = d.wait > 0 ? WAIT : d.exit ? (d.bad ? BAD : MUTED) : d.through ? GO : "#fff";
+        ctx.fill();
       }
     };
 
@@ -217,6 +226,7 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
   }, [block, n]);
 
   const stage = block.stages[active];
+  const exits = block.stages.flatMap((s) => s.exits ?? []);
 
   return (
     <div>
@@ -260,7 +270,7 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
             <div className="pipe-exits">
               {s.exits?.map((x, j) => (
                 <div key={x.label} className="pipe-exit">
-                  <span data-exit={`${i}-${j}`} className="pipe-exit-dot" />
+                  <span data-exit={`${i}-${j}`} data-tone={x.tone} className="pipe-exit-dot" />
                   <span className="label soft">{x.label}</span>
                   <span className="label ml-auto" data-count={`x${i}-${j}`}>
                     0
@@ -299,8 +309,32 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
           </p>
         ))}
       </div>
-      <p className="mt-3 label soft">
-        Simulated run of {block.total} {block.unit}, on a loop
+      <p className="pipe-legend label soft">
+        <span>
+          <i style={{ background: "var(--accent)" }} />
+          Reaches the {block.output}
+        </span>
+        {block.stages.some((s) => s.pause) && (
+          <span>
+            <i style={{ background: "var(--tone-wait)" }} />
+            Waiting on a person
+          </span>
+        )}
+        {exits.some((x) => !x.tone) && (
+          <span>
+            <i style={{ background: "var(--tone-muted)" }} />
+            {exits.filter((x) => !x.tone).map((x) => x.label).join(", ")}
+          </span>
+        )}
+        {exits.some((x) => x.tone) && (
+          <span>
+            <i style={{ background: "var(--tone-bad)" }} />
+            {exits.filter((x) => x.tone).map((x) => x.label).join(", ")}
+          </span>
+        )}
+        <span className="ml-auto">
+          Simulated run of {block.total} {block.unit}, on a loop
+        </span>
       </p>
     </div>
   );

@@ -30,13 +30,13 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const next = details[(details.indexOf(detail) + 1) % details.length];
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-12">
+    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-12" style={{ "--accent": detail.accent } as React.CSSProperties}>
       <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
         <div className="flex items-baseline justify-between gap-6 label soft">
           <Link href="/#projects">← Projects</Link>
           <span className="text-right">{detail.kicker}</span>
         </div>
-        <h1 className="mt-6 font-black tracking-tighter leading-[0.9] text-[clamp(3.2rem,12vw,11rem)]">
+        <h1 className="mt-6 text-(--accent) font-black tracking-tighter leading-[0.9] text-[clamp(3.2rem,12vw,11rem)]">
           <ScrambledText radius={90} duration={0.6} speed={0.4} scrambleChars="*">
             {detail.title}
           </ScrambledText>
@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <footer className="rule pt-3 pb-16 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="md:col-span-2">
           <p className="font-bold tracking-tight leading-[1.08] text-[clamp(1.3rem,2.6vw,2.3rem)] max-w-[30ch]">{detail.ask}</p>
-          <a href={`mailto:${site.email}`} className="mt-4 inline-block font-bold text-[clamp(1.1rem,2.2vw,1.9rem)] tracking-tight underline underline-offset-8">
+          <a href={`mailto:${site.email}`} className="mt-4 inline-block text-(--accent) font-bold text-[clamp(1.1rem,2.2vw,1.9rem)] tracking-tight underline underline-offset-8">
             <ScrambledText radius={40} duration={0.5} speed={0.5} scrambleChars="*">
               {site.email}
             </ScrambledText>

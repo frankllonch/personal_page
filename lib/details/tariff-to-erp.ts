@@ -1,12 +1,13 @@
 import type { ProjectDetail } from "./types";
 
 /**
- * Tables Parser (TableTool). Client work: no client, supplier or product
+ * Tariff to ERP (the TableTool project, once "Tables Parser"). Client work: no client, supplier or product
  * names here, and the run in the pipeline is a simulation, not their data.
  */
-export const tablesParser: ProjectDetail = {
-  slug: "tables-parser",
-  title: "Tables Parser",
+export const tariffToErp: ProjectDetail = {
+  slug: "tariff-to-erp",
+  title: "Tariff to ERP",
+  accent: "#C8FF3D",
   kicker: "Case study  ·  2025 — 2026  ·  Client work",
   pitch:
     "Every year each supplier sends a new price list, and every one looks different. This tool reads them all, matches 15,000 price lines by exact rules, asks a person only when it is not sure, and writes the result to the ERP with an undo button.",
@@ -20,11 +21,11 @@ export const tablesParser: ProjectDetail = {
     {
       type: "stats",
       stats: [
-        { value: "15,132", label: "Price lines kept up to date" },
+        { value: "15,132", label: "Supplier price lines in the ERP" },
+        { value: "1,885", label: "Prices brought up to date automatically" },
+        { value: "220 h", label: "Of manual work saved, going by what each product took to update before" },
         { value: "92%", label: "Best supplier, matched with no human" },
         { value: "0", label: "Prices decided by an AI" },
-        { value: "1,600+", label: "Automated tests" },
-        { value: "1 click", label: "To undo a whole update" },
       ],
     },
     {
@@ -78,7 +79,7 @@ export const tablesParser: ProjectDetail = {
             "Yes or no. No spreadsheet skills needed.",
           ],
           pause: { share: 0.3, ms: 2200 },
-          exits: [{ label: "Answered no", share: 0.05 }],
+          exits: [{ label: "Answered no", share: 0.05, tone: "bad" }],
         },
         {
           label: "Prove",
@@ -120,7 +121,7 @@ export const tablesParser: ProjectDetail = {
     {
       type: "mindmap",
       title: "The whole thing on one map",
-      center: "Tables Parser",
+      center: "Tariff to ERP",
       branches: [
         { label: "Reads", leaves: ["PDF tables", "Excel sheets", "CSV exports", "Price grids"] },
         { label: "Matches", leaves: ["Product code", "Number range", "Design name", "Colour and width"] },

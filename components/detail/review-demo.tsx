@@ -12,7 +12,7 @@ const QUESTIONS = [
 const eur = (v: number) => `${v.toFixed(2)} €`;
 
 /**
- * Tables Parser only: the review screen, reduced to its idea. One doubtful
+ * Tariff to ERP only: the review screen, reduced to its idea. One doubtful
  * line per screen, two buttons, and a summary before anything is written.
  */
 export default function ReviewDemo() {

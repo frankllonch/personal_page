@@ -1,8 +1,8 @@
 import type { ProjectDetail } from "./types";
-import { tablesParser } from "./tables-parser";
+import { tariffToErp } from "./tariff-to-erp";
 
 /** Every project that has a detail page, in the order "next" walks them. */
-export const details: readonly ProjectDetail[] = [tablesParser];
+export const details: readonly ProjectDetail[] = [tariffToErp];
 
 export function getDetail(slug: string): ProjectDetail | undefined {
   return details.find((d) => d.slug === slug);

@@ -35,7 +35,7 @@ export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
         <div key={i} className="boxes grid-cols-2 md:grid-cols-3 lg:grid-cols-5 mb-14 sm:mb-20">
           {block.stats.map((s) => (
             <div key={s.label} className="box !min-h-0">
-              <div className="font-black tracking-tighter leading-none text-[clamp(2rem,4.4vw,3.8rem)]">{s.value}</div>
+              <div className="text-(--accent) font-black tracking-tighter leading-none text-[clamp(2rem,4.4vw,3.8rem)]">{s.value}</div>
               <div className="mt-3 label soft">{s.label}</div>
             </div>
           ))}

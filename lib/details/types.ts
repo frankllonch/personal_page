@@ -24,8 +24,8 @@ export interface PipelineStage {
   line: string;
   /** Shown when the stage is selected. */
   points: readonly string[];
-  /** Where items leave the flow here. `share` is of the items that arrive. */
-  exits?: readonly { label: string; share: number }[];
+  /** Where items leave the flow here. `share` is of the items that arrive; `bad` draws the exit in red instead of grey. */
+  exits?: readonly { label: string; share: number; tone?: "bad" }[];
   /** A share of the items waits here (a human, a queue) before moving on. */
   pause?: { share: number; ms: number };
 }
@@ -70,6 +70,8 @@ export interface ProjectDetail {
   /** Same slug as the project's box in `lib/projects.ts`. */
   slug: string;
   title: string;
+  /** The project's one colour: title, numbers, buttons, whatever reaches the end of a pipeline. */
+  accent: string;
   /** Small line above the title. */
   kicker: string;
   /** The one paragraph. What it is and why anyone should care. */

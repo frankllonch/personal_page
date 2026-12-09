@@ -107,7 +107,7 @@ function Wide({ block, w, cw, label, hot, setHot }: DrawProps & { hot: string | 
           </text>
         </g>
       ))}
-      <rect x={cx - cw / 2} y={cy - 22} width={cw} height={44} fill="#fff" />
+      <rect x={cx - cw / 2} y={cy - 22} width={cw} height={44} fill="var(--accent)" />
       <text x={cx} y={cy} dy="0.35em" textAnchor="middle" className="mm-centre">
         {block.center}
       </text>
@@ -146,7 +146,7 @@ function Narrow({ block, w, cw, label }: DrawProps) {
           ))}
         </g>
       ))}
-      <rect x={0} y={0} width={cw} height={36} fill="#fff" />
+      <rect x={0} y={0} width={cw} height={36} fill="var(--accent)" />
       <text x={cw / 2} y={18} dy="0.35em" textAnchor="middle" className="mm-centre">
         {block.center}
       </text>

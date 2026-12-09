@@ -1,8 +1,15 @@
 /*
- * Project detail pages. Same sheet as the rest of the site: two inks,
- * hairlines, no corners. One block of rules per component in
+ * Project detail pages. Same sheet as the rest of the site (black, hairlines,
+ * no corners) plus one colour per project, --accent, set on the page's <main>,
+ * and three fixed ones for what happens to an item in a diagram. One block of rules per component in
  * components/detail.
  */
+
+main {
+  --tone-wait: #ffb020;
+  --tone-bad: #ff4d4d;
+  --tone-muted: rgba(255, 255, 255, 0.45);
+}
 
 /* ── Pipeline ─────────────────────────────────────────────────────────── */
 
@@ -29,7 +36,11 @@
 }
 
 .pipe-node[data-active] .pipe-track {
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.pipe-node[data-active] .pipe-label {
+  color: var(--accent);
 }
 
 .pipe-body {
@@ -84,7 +95,30 @@
   flex: none;
   width: 7px;
   height: 7px;
-  border: 1px solid var(--color-ink);
+  background: var(--tone-muted);
+}
+
+.pipe-exit-dot[data-tone="bad"] {
+  background: var(--tone-bad);
+}
+
+.pipe-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.pipe-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pipe-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
 }
 
 .pipe-io {
@@ -98,6 +132,7 @@
 }
 
 .pipe-out {
+  color: var(--accent);
   font-weight: 900;
   font-size: 2rem;
   line-height: 1;
@@ -203,7 +238,8 @@
 }
 
 .layers-plane[data-active] {
-  background-color: var(--color-ink);
+  border-color: var(--accent);
+  background-color: var(--accent);
   color: var(--color-paper);
   transform: translateZ(calc(((var(--layers-n) - 1) / 2 - var(--i)) * var(--gap) + var(--gap) * 0.45));
 }
@@ -256,7 +292,7 @@ li:last-child > .layers-item {
 
 .layers-item[data-active],
 .layers-item:focus-visible {
-  background: var(--color-ink);
+  background: var(--accent);
   color: var(--color-paper);
   outline: none;
 }
@@ -307,7 +343,11 @@ li:last-child > .layers-item {
 }
 
 .mm-branch:hover .mm-edge {
-  stroke: var(--color-ink);
+  stroke: var(--accent);
+}
+
+.mm-branch:hover .mm-label {
+  fill: var(--accent);
 }
 
 .mm-branch:hover .mm-leaf {
@@ -315,7 +355,8 @@ li:last-child > .layers-item {
 }
 
 .mm-branch:hover .mm-node {
-  fill: var(--color-ink);
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 /* ── Buttons inside demos ─────────────────────────────────────────────── */
@@ -331,7 +372,8 @@ li:last-child > .layers-item {
 
 .demo-btn:hover,
 .demo-btn:focus-visible {
-  background: var(--color-ink);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--color-paper);
   outline: none;
 }
