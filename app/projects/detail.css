@@ -774,6 +774,20 @@ li:last-child > .layers-item {
   .tflow-book,
   .tflow-tabs,
   .tflow-grid i {
+
+/* Lever explorer: a chosen option stays lit; bars glide between values. */
+.demo-btn.is-on {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--color-paper);
+}
+
+.lever-bar {
+  transition: width 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lever-bar {
     transition: none;
   }
 }
