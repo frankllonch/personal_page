@@ -47,7 +47,7 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 - One-off pieces for a single project (e.g. `review-demo.tsx`, `tariff-flow.tsx`, `tariff-demo.tsx`) are `custom` blocks, registered in `components/detail/blocks.tsx`
 - Motion here is allowed beyond the home page's rule: canvas dots in the pipeline and a CSS 3D stack, both paused off screen and still under `prefers-reduced-motion`. No new dependencies
 - Colour lives only here: each project sets one `accent` (title, numbers, buttons, active states, its box on the home page); diagrams add amber for waiting, red for refused, grey for dropped. The page itself stays black with white type
-- Client work stays anonymous: no client, supplier or product names, and simulated numbers are labelled as simulated. The one exception is Tariff Generator, which names Let's Pause (not its owner), speaks as e-kro ("we"), and uses invented products in its demo
+- Client work stays anonymous: no client, supplier or product names, and simulated numbers are labelled as simulated. Two exceptions, both on purpose: Tariff Generator names Let's Pause (not its owner), speaks as e-kro ("we"), and uses invented products in its demo; the Claudia Valsells page names her and the designer (Laia Puig), and its demos (`components/detail/effects/`, one file per effect, ported from the `prototype2` repo) use flat colour blocks and never her artwork
 
 ### Components
 

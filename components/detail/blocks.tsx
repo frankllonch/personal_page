@@ -7,6 +7,7 @@ import ReviewDemo from "@/components/detail/review-demo";
 import TariffFlow from "@/components/detail/tariff-flow";
 import TariffDemo from "@/components/detail/tariff-demo";
 import LeverExplorer, { ReefGap } from "@/components/detail/lever-explorer";
+import EffectsGrid from "@/components/detail/effects";
 import type { Block, CustomBlock } from "@/lib/details/types";
 
 /** Components written for a single project, by the name its data uses. */
@@ -16,6 +17,7 @@ const CUSTOM: Record<CustomBlock["component"], ComponentType> = {
   "tariff-demo": TariffDemo,
   "lever-explorer": LeverExplorer,
   "reef-gap": ReefGap,
+  "effects-grid": EffectsGrid,
 };
 
 function body(block: Exclude<Block, { type: "stats" }>) {

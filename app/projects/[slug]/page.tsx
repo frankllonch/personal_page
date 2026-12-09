@@ -46,7 +46,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
           {detail.facts.map((f) => (
             <div key={f.label} className="rule pt-2">
               <dt className="label soft">{f.label}</dt>
-              <dd className="mt-1 text-[15px] leading-snug">{f.value}</dd>
+              <dd className="mt-1 text-[15px] leading-snug">
+                {f.href ? (
+                  <a href={f.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                    {f.value} ↗
+                  </a>
+                ) : (
+                  f.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>

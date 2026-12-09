@@ -774,6 +774,9 @@ li:last-child > .layers-item {
   .tflow-book,
   .tflow-tabs,
   .tflow-grid i {
+    transition: none;
+  }
+}
 
 /* Lever explorer: a chosen option stays lit; bars glide between values. */
 .demo-btn.is-on {
@@ -788,6 +791,609 @@ li:last-child > .layers-item {
 
 @media (prefers-reduced-motion: reduce) {
   .lever-bar {
+    transition: none;
+  }
+}
+
+/* ── Effects grid (Claudia Valsells) ──────────────────────────────────── */
+
+/* Each cell is a window onto her site: its white paper and its ink, set in
+   the black page, with the caption under it on the page's own ground. */
+.fx-grid {
+  --fx-paper: #ffffff;
+  --fx-ink: #242528;
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent-hi: color-mix(in srgb, var(--accent) 55%, #ffffff);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.fx-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.fx-cap {
+  padding: 0.9rem 1rem 1.4rem;
+}
+
+.fx-stage {
+  position: relative;
+  height: 21rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fx-paper);
+  color: var(--fx-ink);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.fx-touch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .fx-mouse {
+    display: none;
+  }
+  .fx-touch {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) {
+  .fx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fx-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1200px) {
+  .fx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A stand-in painting: a row height and a proportion. */
+.fx-tile {
+  display: block;
+  flex: none;
+  height: var(--unit);
+  width: calc(var(--unit) * var(--a));
+}
+
+/* A cell that is scrolled inside: a pinned view and a run of empty height
+   behind it. Without script, or with motion reduced, there is no run. */
+.fx-scroll {
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+}
+
+.fx-scroll.is-live {
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(36, 37, 40, 0.35) transparent;
+}
+
+.fx-scroll:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.fx-run {
+  height: 100%;
+}
+
+.fx-scroll.is-live .fx-run {
+  height: calc(100% * var(--fx-span, 2.45));
+}
+
+.fx-pin {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fx-scroll.is-live .fx-pin {
+  height: calc(100% / var(--fx-span, 2.45));
+}
+
+.fx-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.8rem;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  display: none;
+  z-index: 200;
+}
+
+.fx-cue span {
+  padding: 0.35rem 0.6rem;
+  background: var(--fx-paper);
+}
+
+.fx-scroll.is-live .fx-cue {
+  display: block;
+}
+
+/* The pile */
+.fx-pile-grid {
+  --unit: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 12px 14px;
+  height: 100%;
+  padding: 1.25rem;
+}
+
+.fx-pile-grid .fx-tile {
+  will-change: transform;
+}
+
+.fx-pile-grid .fx-tile:nth-child(n + 22) {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .fx-pile-grid {
+    --unit: 58px;
+    gap: 16px 20px;
+  }
+  .fx-pile-grid .fx-tile:nth-child(n + 22) {
+    display: block;
+  }
+}
+
+/* The ball */
+.fx-ball-stage {
+  position: relative;
+  height: 100%;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: none;
+}
+
+.fx-ball-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 38%;
+}
+
+.fx-ball-line {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.fx-ball-line [data-click] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fx-ball-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.fx-ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* White in difference: the negative of whatever is under it. */
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.2s var(--fx-ease);
+  will-change: transform;
+}
+
+.fx-ball.is-on {
+  opacity: 1;
+}
+
+.fx-ball-dot {
+  display: block;
+  position: relative;
+  width: 36.8px;
+  height: 36.8px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  transition: width 0.7s var(--fx-ease), height 0.7s var(--fx-ease), transform 0.15s var(--fx-ease);
+}
+
+.fx-ball.is-hover .fx-ball-dot {
+  width: 53.6px;
+  height: 53.6px;
+}
+
+.fx-ball.is-down .fx-ball-dot {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* The wobbling outline, drawn only while it is out of round; three balls wide so the swell is never cut off. */
+.fx-ball-blob {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300%;
+  height: 300%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  fill: #ffffff;
+}
+
+.fx-ball.is-oil .fx-ball-dot {
+  background: transparent;
+}
+
+.fx-ball.is-oil .fx-ball-blob {
+  display: block;
+}
+
+/* The menu, for the roll and the sweep */
+.fx-menu {
+  height: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.fx-word {
+  position: relative;
+  z-index: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--fx-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fx-word:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Each character is a span with its own text made transparent and two copies
+   drawn by pseudo-elements, one in place and one held below. A slow turn that
+   overshoots and settles, a quick fade, 85ms between letters. */
+.fx-roll {
+  --roll-pad: 0.35em;
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  color: transparent;
+  overflow: hidden;
+  padding-top: var(--roll-pad);
+  padding-bottom: calc(0.18em + var(--roll-pad));
+  margin-top: calc(-1 * var(--roll-pad));
+  margin-bottom: calc(-0.18em - var(--roll-pad));
+  vertical-align: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.35em, #000 calc(100% - 0.35em), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 0.35em, #000 calc(100% - 0.35em), transparent 100%);
+}
+
+.fx-roll::before,
+.fx-roll::after {
+  content: attr(data-ch);
+  position: absolute;
+  left: 0;
+  top: var(--roll-pad);
+  color: var(--fx-ink);
+  transition: transform 810ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Leaving, the roll plays backwards: the last letter first. */
+  transition-delay: max(0ms, calc((var(--n, 1) - 1 - var(--i)) * 85ms));
+}
+
+.fx-roll::after {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+[data-roll]:is(:hover, :focus-visible) .fx-roll::before,
+[data-roll]:is(:hover, :focus-visible) .fx-roll::after {
+  transition-delay: calc(var(--i) * 85ms);
+}
+
+[data-roll]:is(:hover, :focus-visible) .fx-roll::before {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+[data-roll]:is(:hover, :focus-visible) .fx-roll::after {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* A block slides in under the word from the left and leaves by the right. */
+.fx-sweep {
+  --sweep-time: 790ms;
+  transition: color calc(var(--sweep-time) / 2) linear;
+}
+
+.fx-sweep::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.12em;
+  right: -0.12em;
+  top: calc(50% - 0.5em);
+  height: 1.05em;
+  pointer-events: none;
+  background: var(--fx-paint, var(--fx-ink));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--sweep-time) var(--fx-ease);
+}
+
+.fx-sweep:is(:hover, :focus-visible)::after {
+  transform: none;
+  transform-origin: left;
+}
+
+.fx-sweep:is(:hover, :focus-visible) {
+  color: var(--fx-paper);
+  transition-delay: calc(var(--sweep-time) / 6);
+}
+
+/* Scramble */
+.fx-scram-stage {
+  height: 100%;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.fx-scram-word {
+  align-self: flex-start;
+  padding: 0.1em 0;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  cursor: default;
+}
+
+.fx-scram {
+  display: inline-block;
+  width: var(--w, auto);
+  text-align: center;
+}
+
+/* Tilt */
+.fx-tilt {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+.fx-tilt-inner {
+  position: relative;
+  height: 68%;
+  aspect-ratio: 4 / 5;
+  transition: transform 620ms var(--fx-ease);
+  will-change: transform;
+}
+
+.fx-tilt-inner.is-tilting {
+  transition: none;
+}
+
+.fx-tilt-inner span {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  pointer-events: none;
+}
+
+.fx-tilt-inner span:first-child {
+  top: 12%;
+  height: 34%;
+}
+
+.fx-tilt-inner span:last-child {
+  bottom: 12%;
+  height: 34%;
+}
+
+/* The pointer is the caption */
+.fx-name {
+  position: relative;
+  height: 100%;
+}
+
+.fx-name-grid {
+  --unit: 82px;
+  height: 100%;
+  padding: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 16px 18px;
+}
+
+.fx-name .fx-tile {
+  cursor: none;
+}
+
+.fx-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s var(--fx-ease);
+  mix-blend-mode: difference;
+}
+
+.fx-cursor.is-visible {
+  opacity: 1;
+}
+
+.fx-cursor-label {
+  display: inline-block;
+  color: #ffffff;
+  white-space: pre;
+  font-size: 12px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transform: translate(-50%, -50%);
+}
+
+/* Written by the scroll */
+.fx-typed {
+  --fx-span: 4;
+}
+
+.fx-typed .fx-pin {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fx-typed-text {
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.9vw, 1.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  max-width: 44ch;
+}
+
+.fx-typed.is-live .fx-typed-word {
+  visibility: hidden;
+}
+
+.fx-typed.is-live .fx-typed-word.is-written {
+  visibility: visible;
+}
+
+.fx-typed-foot {
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1.9vw, 1.7rem);
+  letter-spacing: -0.02em;
+}
+
+/* Read more */
+.fx-more {
+  height: 100%;
+  padding: 1.25rem;
+  overflow-y: auto;
+  font-size: 1.02rem;
+  line-height: 1.32;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.fx-more-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fx-more-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Density */
+.fx-density {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fx-density-bar {
+  display: flex;
+  gap: 1.1rem;
+  padding: 1rem 1.25rem 0.6rem;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.fx-density-bar button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(36, 37, 40, 0.35);
+  cursor: pointer;
+  transition: color 0.3s var(--fx-ease);
+}
+
+.fx-density-bar button[aria-pressed="true"] {
+  color: var(--fx-ink);
+}
+
+.fx-density-bar button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fx-density-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.4rem 1.25rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: calc(var(--unit) * 0.28) calc(var(--unit) * 0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-roll::before,
+  .fx-roll::after,
+  .fx-sweep,
+  .fx-sweep::after,
+  .fx-tilt-inner,
+  .fx-ball-dot {
     transition: none;
   }
 }

@@ -61,7 +61,7 @@ export interface MindmapBlock extends BlockBase {
 /** A component written for one project. Register it in `components/detail/blocks.tsx`. */
 export interface CustomBlock extends BlockBase {
   type: "custom";
-  component: "review-demo" | "tariff-flow" | "tariff-demo" | "lever-explorer" | "reef-gap";
+  component: "review-demo" | "tariff-flow" | "tariff-demo" | "lever-explorer" | "reef-gap" | "effects-grid";
 }
 
 export type Block = StatsBlock | PipelineBlock | LayersBlock | MindmapBlock | CustomBlock;
@@ -76,7 +76,8 @@ export interface ProjectDetail {
   kicker: string;
   /** The one paragraph. What it is and why anyone should care. */
   pitch: string;
-  facts: readonly { label: string; value: string }[];
+  /** `href` turns the value into a link out. */
+  facts: readonly { label: string; value: string; href?: string }[];
   blocks: readonly Block[];
   /** The closing line above the email. */
   ask: string;

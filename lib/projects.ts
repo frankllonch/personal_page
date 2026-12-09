@@ -35,6 +35,16 @@ export const projects: readonly Project[] = [
     status: "new",
   },
   {
+    slug: "claudia-valsells",
+    title: "Claudia Valsells",
+    description:
+      "A painter's site where 273 works gather in one pile and deal out into a grid as you scroll. No framework, and she still publishes from WordPress.",
+    link: "https://www.claudiavalsells.com",
+    year: "2026",
+    tags: ["TypeScript", "WordPress", "No framework"],
+    status: "new",
+  },
+  {
     slug: "personal-page",
     title: "This Page",
     description:
