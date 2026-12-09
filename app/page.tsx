@@ -1,6 +1,7 @@
 import Section from "@/components/section";
 import ProjectBox from "@/components/project-box";
 import EntryBox from "@/components/entry-box";
+import UselessStuff from "@/components/useless/useless-stuff";
 import ScrambledText from "@/components/wierdtext";
 import { projects } from "@/lib/projects";
 import { site, works, education } from "@/lib/data";
@@ -57,6 +58,11 @@ export default function Home() {
             <EntryBox key={e.name} entry={e} />
           ))}
         </div>
+      </Section>
+
+      {/* USELESS STUFF — the title is spelled like this on purpose */}
+      <Section id="useless" index="04" title="useless stuff u didnt know u needed">
+        <UselessStuff />
       </Section>
 
       {/* CONTACT / COLOPHON */}

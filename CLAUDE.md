@@ -17,7 +17,7 @@ No test suite is configured.
 
 **Framework:** Next.js 16 App Router + React 19 + TypeScript
 **Styling:** Tailwind CSS 4, with a small set of plain classes in `app/globals.css` (`.label`, `.boxes`/`.box`, `.rule`, `.soft`)
-**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`) and the intro car animation (`components/loader.tsx`). No shader, no framer-motion, no 3D tilt — the previous design is kept on the `v1-shader-design` branch/tag.
+**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`) and the intro car animation (`components/loader.tsx`). No shader, no framer-motion, no 3D tilt — the previous design is kept on the `v1-shader-design` branch/tag. The one exception, on purpose, is section 04 (see "Useless stuff" below): its two windows move and are in colour.
 
 ### Content
 
@@ -25,6 +25,17 @@ All copy lives in two files; edit these and nothing else to change what the page
 
 - `lib/data.ts` — `site` (statement, facts, links), `works`, `education`
 - `lib/projects.ts` — the project boxes (title, description, link, year, tags, status)
+
+### Useless stuff
+
+Section 04, titled exactly `useless stuff u didnt know u needed` (lowercase, no apostrophe, on purpose). Two windows in `components/useless/`:
+
+- `window.tsx` — the shell: a still thumbnail and Start, runs in place, expands over the page by changing only its CSS position (so nothing restarts). A small window takes wheel and drag only after a click and gives them back on Esc, a click elsewhere, or leaving the screen. Nothing heavy loads before Start
+- `radar.tsx` — flight radar: MapLibre map (`lib/useless/map-style.ts`, OpenFreeMap tiles, no key) with rings, sweep and planes drawn on a canvas over it. Loaded with `next/dynamic` so `maplibre-gl` stays out of the page bundle
+- `app/api/planes/route.ts` — the plane feeds send no CORS header, so this route calls them: adsb.lol, adsb.fi as backup, routes by callsign from adsbdb. No keys. adsb.lol allows 500 requests a day per IP, hence the 10 s CDN cache, the pause off screen and the sleep after 5 minutes. Coordinates are rounded to two decimals in the browser
+- `lib/useless/routes.ts` — invented routes for planes with no known one: real places only, absurd pairings, never labelled as invented (the footer line says routes are invented when unknown). Aircraft types are always real
+- `shader.tsx` — an iframe on `public/useless/wavy-shader/`, a copy of `graphicalexperiments/wavy-shader` with one addition at the end of `main.js` (`window.wavy`, used to fold the panel and stop drawing off screen). Vendored three.js, excluded from lint
+- Thumbnails are `public/useless/radar.webp` and `wavy-shader.webp` (1200×1080)
 
 ### Components
 
