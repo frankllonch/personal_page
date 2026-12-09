@@ -16,7 +16,7 @@ export const tariffGenerator: ProjectDetail = {
     { label: "For", value: "Let's Pause, handmade lighting and decor" },
     { label: "They got", value: "One Excel, one page, one folder of photos" },
     { label: "Built with", value: "Excel, JavaScript, Python" },
-    { label: "By", value: "e-kro, from the first audit to the handover" },
+    { label: "By", value: "e-kro, built with Alejandro Martínez Ronda", href: "https://alejandromartinezronda.com/" },
   ],
   blocks: [
     {
