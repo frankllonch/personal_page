@@ -154,6 +154,26 @@
   pointer-events: none;
 }
 
+.radar-map.is-pointing .maplibregl-canvas-container {
+  cursor: pointer;
+}
+
+/* Everything about the plane under the pointer. Placed every frame from radar.tsx. */
+.radar-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
 .radar-note {
   position: absolute;
   inset: 0;
@@ -196,18 +216,48 @@
   background: rgba(0, 0, 0, 0.7);
 }
 
+/* The bar under the map: how many planes, the closest one, and the list's switch. */
 .radar-side {
+  position: relative;
+  z-index: 3;
   flex: none;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.radar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+/* The list slides up out of the bar, over the map. Shut, it has no height. */
+.radar-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  display: grid;
+  grid-template-rows: 0fr;
+  background: var(--color-paper);
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.radar-drawer > div {
   display: flex;
   flex-direction: column;
-  height: 42%;
   min-height: 0;
-  border-top: 1px solid var(--color-line);
+  overflow: hidden;
 }
 
 .radar-list {
-  flex: 1;
-  min-height: 0;
+  max-height: min(40svh, 22rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -240,28 +290,25 @@
 
 .radar-foot {
   flex: none;
+  margin: 0;
   padding: 0.5rem 1rem;
   border-top: 1px solid var(--color-line);
   font-size: 11px;
   line-height: 1.4;
 }
 
-.radar-foot a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+/* Wide enough (expanded, or a big screen): the list is a column on the right. */
+@container (min-width: 760px) {
+  .radar-drawer {
+    left: auto;
+    width: 24rem;
+    border-left: 1px solid var(--color-line);
+  }
 }
 
-/* Wide enough (expanded, or a big screen): the list sits beside the map. */
-@container (min-width: 760px) {
-  .radar {
-    flex-direction: row;
-  }
-
-  .radar-side {
-    width: 21rem;
-    height: auto;
-    border-top: 0;
-    border-left: 1px solid var(--color-line);
+@media (prefers-reduced-motion: reduce) {
+  .radar-drawer {
+    transition: none;
   }
 }
 

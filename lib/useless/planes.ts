@@ -11,6 +11,10 @@ export type Plane = {
   gs: number;
   /** Direction of travel, degrees clockwise from north. */
   track: number;
+  /** Registration, when the feed knows it. */
+  reg?: string;
+  /** Climb rate in feet per minute; negative when descending. */
+  climb?: number;
   /** [origin, destination]; null when unknown; missing while still being looked up. */
   route?: [string, string] | null;
 };

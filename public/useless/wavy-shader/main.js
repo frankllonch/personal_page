@@ -221,9 +221,9 @@ const presets = {
 const STORE = 'wavy-shader-params-v1';
 // Pointer / touch settings live outside the presets, so switching a look keeps them.
 const interactionDefaults = {
-  interact: true, hoverLift: 0.8, hoverRadius: 5, hoverSwirl: 0.8, hoverColor: 0.15, follow: 0.12,
-  clickRipples: true, trail: 0.35, trailSpacing: 3,
-  rippleAmp: 0.6, rippleSpeed: 9, rippleWave: 2.5, rippleDecay: 0.9,
+  interact: true, hoverLift: 0.8, hoverRadius: 5, hoverSwirl: 0.01, hoverColor: 0.15, follow: 0.12,
+  clickRipples: true, trail: 0.12, trailSpacing: 3,
+  rippleAmp: 0.71, rippleSpeed: 3.1, rippleWave: 4.4, rippleDecay: 2.53,
   touchOrbit: 'Two fingers',
 };
 const params = { preset: 'Pink / olive / cyan', paused: false, ...structuredClone(presets['Pink / olive / cyan']), ...interactionDefaults };

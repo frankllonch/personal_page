@@ -17,6 +17,7 @@ const LOOKUPS_PER_REQUEST = 8;
 type Raw = {
   hex?: string;
   flight?: string;
+  r?: string;
   t?: string;
   desc?: string;
   lat?: number;
@@ -24,6 +25,8 @@ type Raw = {
   alt_baro?: number | string;
   gs?: number;
   track?: number;
+  baro_rate?: number;
+  geom_rate?: number;
 };
 
 async function getJson(url: string, ms: number) {
@@ -107,6 +110,8 @@ export async function GET(req: NextRequest) {
       alt: a.alt_baro as number,
       gs: a.gs ?? 0,
       track: a.track ?? 0,
+      reg: a.r,
+      climb: a.baro_rate ?? a.geom_rate,
     };
     // No `route` key at all means the lookup has not happened yet.
     if (!airline) plane.route = null;

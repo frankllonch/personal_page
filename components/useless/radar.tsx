@@ -46,6 +46,14 @@ function viewOf(where: Where, el: HTMLElement) {
 const km = (n: number) => (n < 10 ? n.toFixed(1) : String(Math.round(n)));
 /** Feet to "km up". The feed can report a little below zero near the ground. */
 const up = (feet: number) => Math.max(0, feet * FOOT).toFixed(1);
+/** No `route` yet means the server is still looking it up; null means nobody knows, so we make one up. */
+const routeOf = (p: Plane) => (p.route === undefined ? "…" : (p.route ?? inventRoute(p.hex)).join(" → "));
+const COMPASS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
+const heading = (track: number) => COMPASS[Math.round(track / 45) % 8];
+const climbing = (rate = 0) => (rate > 300 ? "climbing" : rate < -300 ? "descending" : "level");
+
+/** Where a plane was drawn in the last frame, for finding the one under the pointer. */
+type Spot = { hex: string; x: number; y: number };
 
 /**
  * The flight radar: a real map centred on the visitor (or Barcelona, if they
@@ -58,6 +66,8 @@ export default function Radar({ visible }: WindowState) {
   const map = useRef<maplibregl.Map | null>(null);
   const blips = useRef(new Map<string, Blip>());
   const hovered = useRef<string | null>(null);
+  const spots = useRef<Spot[]>([]);
+  const card = useRef<HTMLDivElement>(null);
   const lastPoll = useRef(0);
   const placed = useRef<Where | null>(null);
 
@@ -65,6 +75,8 @@ export default function Radar({ visible }: WindowState) {
   const [planes, setPlanes] = useState<Plane[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [asleep, setAsleep] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const [pointed, setPointed] = useState<string | null>(null);
 
   // Ask for the location; any refusal, timeout or missing API means Barcelona.
   const locate = useCallback(() => {
@@ -169,7 +181,10 @@ export default function Radar({ visible }: WindowState) {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const frame = () => {
-      if (map.current) draw(scope.current!, map.current, where, blips.current, hovered.current, still);
+      if (map.current) {
+        draw(scope.current!, map.current, where, blips.current, hovered.current, still, spots.current);
+        moveCard(card.current, scope.current!, spots.current.find((s) => s.hex === hovered.current));
+      }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -184,11 +199,45 @@ export default function Radar({ visible }: WindowState) {
   }, [planes, where]);
   const closest = rows[0];
 
+  // The plane under the pointer (or the finger), if one is within reach.
+  const point = (e: React.MouseEvent, reach: number) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    let hex: string | null = null;
+    for (const s of spots.current) {
+      const d = Math.hypot(s.x - x, s.y - y);
+      if (d < reach) [hex, reach] = [s.hex, d];
+    }
+    hovered.current = hex;
+    setPointed(hex);
+  };
+  const shown = pointed ? rows.find((r) => r.p.hex === pointed) : undefined;
+
   return (
     <div className="radar">
-      <div className="radar-map">
+      <div
+        className={`radar-map${shown ? " is-pointing" : ""}`}
+        onPointerMove={(e) => e.pointerType === "mouse" && point(e, 18)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && point(e, 0)}
+        // A finger has no hover, and the map swallows the click a tap would make.
+        onPointerUp={(e) => e.pointerType !== "mouse" && point(e, 28)}
+      >
         <div ref={holder} className="radar-holder" />
         <canvas ref={scope} className="radar-scope" />
+        {shown && (
+          <div ref={card} className="radar-card">
+            <div className="font-bold text-[15px]">{shown.p.flight || shown.p.hex.toUpperCase()}</div>
+            <div className="soft">{[typeName(shown.p.type), shown.p.reg].filter(Boolean).join(" · ")}</div>
+            <div className="mt-1.5">{routeOf(shown.p)}</div>
+            <div>
+              {km(shown.away)} km away · {up(shown.p.alt)} km up
+            </div>
+            <div>
+              {Math.round(shown.p.gs * 1.852)} km/h · heading {heading(shown.p.track)} · {climbing(shown.p.climb)}
+            </div>
+          </div>
+        )}
         {where && (
           <button
             type="button"
@@ -222,62 +271,92 @@ export default function Radar({ visible }: WindowState) {
         )}
       </div>
 
+      {/* The bar under the map, and the list that slides up out of it. */}
       <div className="radar-side">
-        <div className="px-4 py-3">
-          <div className="label soft flex flex-wrap items-center gap-x-3 gap-y-1">
-            {!where ? (
-              <span>Looking up</span>
-            ) : (
-              <>
-                <span>
-                  {where.mine ? "Above you" : "Location off, showing Barcelona"}
-                  {planes && ` · ${planes.length} ${planes.length === 1 ? "plane" : "planes"} within 45 km`}
-                </span>
-                {!where.mine && (
-                  <button type="button" className="radar-btn label" onClick={locate}>
-                    Try again
-                  </button>
-                )}
-              </>
-            )}
+        <div className={`radar-drawer${listOpen ? " is-open" : ""}`} aria-hidden={!listOpen}>
+          <div>
+            <ul className="radar-list">
+              {rows.map(({ p, away }) => (
+                <li
+                  key={p.hex}
+                  className="radar-row"
+                  onMouseEnter={() => (hovered.current = p.hex)}
+                  onMouseLeave={() => (hovered.current = null)}
+                >
+                  <div>
+                    <span>
+                      <b>{p.flight || p.hex.toUpperCase()}</b> <span className="soft">{typeName(p.type)}</span>
+                    </span>
+                    <span className="shrink-0">{km(away)} km away</span>
+                  </div>
+                  <div>
+                    <span>{routeOf(p)}</span>
+                    <span className="soft shrink-0">{up(p.alt)} km up</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="radar-foot soft">Routes are shown when known, otherwise invented.</p>
           </div>
-          {closest && (
-            <p className="mt-2 font-bold text-[15px] leading-snug">
-              Closest: {closest.p.flight || closest.p.hex.toUpperCase()}
-              {closest.p.type && `, ${typeName(closest.p.type)}`}, {km(closest.away)} km away, {up(closest.p.alt)} km up
-            </p>
-          )}
-          {failed && !planes && <p className="mt-2 text-[13px]">No signal from the plane feed. Trying again every 10 seconds.</p>}
-          {planes && rows.length === 0 && <p className="mt-2 text-[13px]">Nothing overhead right now.</p>}
         </div>
 
-        <ul className="radar-list">
-          {rows.map(({ p, away }) => (
-            <li
-              key={p.hex}
-              className="radar-row"
-              onMouseEnter={() => (hovered.current = p.hex)}
-              onMouseLeave={() => (hovered.current = null)}
+        <div className="radar-head">
+          <div className="min-w-0">
+            <div className="label soft flex flex-wrap items-center gap-x-3 gap-y-1">
+              {!where ? (
+                <span>Looking up</span>
+              ) : (
+                <>
+                  <span>
+                    {where.mine ? "Above you" : "Location off, showing Barcelona"}
+                    {planes && ` · ${planes.length} ${planes.length === 1 ? "plane" : "planes"} within 45 km`}
+                  </span>
+                  {!where.mine && (
+                    <button type="button" className="radar-btn label" onClick={locate}>
+                      Try again
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+            {closest && (
+              <p className="mt-1.5 font-bold text-[15px] leading-snug">
+                Closest: {closest.p.flight || closest.p.hex.toUpperCase()}
+                {closest.p.type && `, ${typeName(closest.p.type)}`}, {km(closest.away)} km away, {up(closest.p.alt)} km up
+              </p>
+            )}
+            {failed && !planes && <p className="mt-1.5 text-[13px]">No signal from the plane feed. Trying again every 10 seconds.</p>}
+            {planes && rows.length === 0 && <p className="mt-1.5 text-[13px]">Nothing overhead right now.</p>}
+          </div>
+          {rows.length > 0 && (
+            <button
+              type="button"
+              className="radar-btn label shrink-0"
+              aria-expanded={listOpen}
+              onClick={() => setListOpen(!listOpen)}
             >
-              <div>
-                <span>
-                  <b>{p.flight || p.hex.toUpperCase()}</b> <span className="soft">{typeName(p.type)}</span>
-                </span>
-                <span className="shrink-0">{km(away)} km away</span>
-              </div>
-              <div>
-                {/* No `route` yet means the server is still looking it up. */}
-                <span>{p.route === undefined ? "…" : (p.route ?? inventRoute(p.hex)).join(" → ")}</span>
-                <span className="soft shrink-0">{up(p.alt)} km up</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <p className="radar-foot soft">Routes are shown when known, otherwise invented.</p>
+              {listOpen ? "Hide list ↓" : "All planes ↑"}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
+}
+
+/** Keeps the info card next to its plane, on whichever side has room. */
+function moveCard(card: HTMLElement | null, canvas: HTMLCanvasElement, spot: Spot | undefined) {
+  if (!card) return;
+  if (!spot) {
+    card.style.visibility = "hidden";
+    return;
+  }
+  let x = spot.x + 18;
+  let y = spot.y + 18;
+  if (x + card.offsetWidth > canvas.clientWidth - 8) x = spot.x - 18 - card.offsetWidth;
+  if (y + card.offsetHeight > canvas.clientHeight - 8) y = spot.y - 18 - card.offsetHeight;
+  card.style.transform = `translate(${Math.max(8, x)}px, ${Math.max(8, y)}px)`;
+  card.style.visibility = "visible";
 }
 
 function draw(
@@ -287,6 +366,7 @@ function draw(
   blips: Map<string, Blip>,
   hovered: string | null,
   still: boolean,
+  spots: Spot[],
 ) {
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
@@ -369,9 +449,11 @@ function draw(
   // Planes: an arrow pointing where the plane is heading, as the map shows it.
   // A callsign is only written where it does not run into one already written.
   const labels: { s: string; x: number; y: number; hot: boolean }[] = [];
+  spots.length = 0;
   for (const b of blips.values()) {
     const [lat, lon] = positionOf(b, now, still);
     const p = at(lat, lon);
+    spots.push({ hex: b.plane.hex, x: p.x, y: p.y });
     const ahead = at(...offset(lat, lon, b.plane.track, 2000));
     const hot = hovered === b.plane.hex;
     const s = hot ? 14 : 9;
