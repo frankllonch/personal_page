@@ -18,7 +18,7 @@ export default function Home() {
     <main className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-12">
       {/* STATEMENT */}
       <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
-        <h1 className="font-bold tracking-tight leading-[1.04] text-[clamp(1.55rem,3.6vw,3.3rem)] max-w-[30ch]">
+        <h1 className="font-bold tracking-tight leading-[1.04] text-[clamp(1.55rem,3.6vw,3.3rem)] max-w-[33ch]">
           <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
             {site.statement}
           </ScrambledText>
@@ -30,6 +30,23 @@ export default function Home() {
               <dd className="mt-1 text-[15px] leading-snug">{f.value}</dd>
             </div>
           ))}
+        </dl>
+        <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+          <div className="rule pt-2 col-span-2 lg:col-span-3">
+            <dt className="label soft">Skills</dt>
+            <dd className="mt-1 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-snug">
+              {site.skills.map((g) => (
+                <p key={g.label}>
+                  <span className="soft">{g.label}: </span>
+                  {g.items.join(" · ")}
+                </p>
+              ))}
+            </dd>
+          </div>
+          <div className="rule pt-2 col-span-2 lg:col-span-1">
+            <dt className="label soft">Languages</dt>
+            <dd className="mt-1 text-[15px] leading-snug">{site.languages.join(" · ")}</dd>
+          </div>
         </dl>
       </section>
 

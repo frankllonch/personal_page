@@ -5,12 +5,12 @@ import ScrambledText from "@/components/wierdtext";
 import { site } from "@/lib/data";
 
 const NAV = [
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Education", href: "/#education" },
   // Does not fit next to the links on a tablet, so it only shows from `lg` up.
-  { label: "Useless stuff", href: "#useless", wide: true },
-  { label: "Contact", href: "#contact" },
+  { label: "Useless stuff", href: "/#useless", wide: true },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /**

@@ -8,14 +8,34 @@ export const site = {
   signature: "frank",
   /** The big statement at the top: who, where, what — in three sentences. */
   statement:
-    "Frank Llonch is a mathematical engineer from Barcelona who builds data systems, AI tools and the occasional pointless app. Trained in Madrid, currently on exchange in Salvador de Bahía, he likes problems that start messy and end as something you can run. When the laptop is closed he paints, dives and teaches people to breathe underwater.",
+    "Hello world, welcome to the best and most accurate website about me out there. I am Frank, a mathematical engineer in Barcelona who helps small and medium businesses put AI to work, and who designs websites for creatives and artists. I like problems that start messy and end as something you can actually run: an assistant, a pipeline, a site. If you have one of those, write to me and let's build it together.",
   /** Short facts under the statement. */
   facts: [
-    { label: "Based", value: "Barcelona · Madrid · Bahía" },
-    { label: "Studying", value: "Mathematical Engineering, UAX" },
-    { label: "Now", value: "Exchange at UFBA, final-year project with Ocean Ecostructures" },
-    { label: "Open to", value: "Data & AI roles from 2026" },
+    { label: "Based", value: "Barcelona" },
+    { label: "Studied", value: "BSc Mathematical Engineering, UAX" },
+    { label: "Now", value: "AI consulting for SMEs (PYMEs) and web design for creatives and artists" },
+    { label: "Open to", value: "Freelance AI consulting and web design projects" },
   ],
+  /** Under the facts: what I can do, grouped, and the languages I speak. */
+  skills: [
+    {
+      label: "AI & data",
+      items: ["Python", "Machine learning", "Deep learning", "LLMs & RAG", "Time series", "pandas", "Data pipelines", "Statistics", "Optimisation"],
+    },
+    {
+      label: "Web",
+      items: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP", "Framer Motion", "WebGL shaders", "WordPress", "Django", "Streamlit"],
+    },
+    {
+      label: "Automation",
+      items: ["n8n", "Firebase", "Excel & PDF parsing", "Odoo integrations", "Cloud analytics"],
+    },
+    {
+      label: "Design & art",
+      items: ["Web design", "UI design", "Animation", "Motion design", "Illustration", "Painting", "Creative coding"],
+    },
+  ],
+  languages: ["Catalan", "Spanish", "English", "Portuguese"],
   email: "llonchfrank@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/frankllonch" },
@@ -84,7 +104,7 @@ export const education: readonly Entry[] = [
     name: "Ocean Ecostructures",
     role: "Final degree project",
     place: "Barcelona",
-    period: "2025 —",
+    period: "2025 — 2026",
     note: "Cloud analytics and AI for marine biodiversity: turning monitoring data from artificial reefs into something a biologist can act on.",
     href: "https://oceanecostructures.com/",
     image: "/images/ocean1.png",
@@ -93,7 +113,7 @@ export const education: readonly Entry[] = [
     name: "Universidad Alfonso X el Sabio",
     role: "BSc Mathematical Engineering",
     place: "Madrid",
-    period: "2022 —",
+    period: "2022 — 2026",
     note: "Statistics, optimisation, machine learning, and enough programming to ship what the maths says.",
     href: "https://www.uax.com/",
     image: "/images/uax-logo.png",

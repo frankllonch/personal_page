@@ -104,6 +104,24 @@ a.box:focus-visible .soft {
   transition: color 0.18s ease;
 }
 
+/* A box that leads to a detail page carries that project's colour: a small
+   square at rest, the whole box on hover. */
+.box-mark {
+  width: 9px;
+  height: 9px;
+  background: var(--box-accent);
+}
+
+a.box[style*="--box-accent"]:hover,
+a.box[style*="--box-accent"]:focus-visible {
+  background: var(--box-accent);
+}
+
+a.box:hover .box-mark,
+a.box:focus-visible .box-mark {
+  background: var(--color-paper);
+}
+
 /* The arrow in a box's corner turns half a circle on hover. */
 .box-arrow {
   display: inline-block;

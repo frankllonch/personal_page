@@ -15,13 +15,23 @@ export interface Project {
 
 export const projects: readonly Project[] = [
   {
-    slug: "tables-parser",
-    title: "Tables Parser",
+    slug: "tariff-to-erp",
+    title: "Tariff to ERP",
     description:
-      "Drop in a messy PDF, get clean tables out. A Python extractor behind a TypeScript front end, built because spreadsheets kept arriving as scans.",
+      "Suppliers send price lists in every format. This reads them, matches 15,000 lines by exact rules, and updates the ERP with an undo button.",
     link: "https://github.com/frankllonch/tables-parser-app-frontend",
     year: "2025",
-    tags: ["Python", "TypeScript", "PDF"],
+    tags: ["Python", "Odoo", "Claude"],
+    status: "new",
+  },
+  {
+    slug: "tariff-generator",
+    title: "Tariff Generator",
+    description:
+      "A lighting brand kept its prices in six spreadsheets. Now one Excel and one page make all five price lists, in two languages, with photos.",
+    link: "/projects/tariff-generator",
+    year: "2026",
+    tags: ["Excel", "JavaScript", "Python"],
     status: "new",
   },
   {
@@ -40,9 +50,8 @@ export const projects: readonly Project[] = [
     description:
       "Final degree project with Ocean Ecostructures: cloud analytics and AI over biodiversity data from artificial reefs.",
     link: "https://oceanecostructures.com/",
-    year: "2025 —",
+    year: "2025 — 2026",
     tags: ["Cloud", "AI", "Ecology"],
-    status: "upcoming",
   },
   {
     slug: "ticketator",
