@@ -1,0 +1,324 @@
+/*
+ * "useless stuff u didnt know u needed": two windows in the hairline grid.
+ * The box keeps its place in the page; the window inside it is absolutely
+ * positioned, and becomes fixed when expanded, so growing and shrinking it
+ * never remounts what is running inside.
+ */
+
+.box.useless-box {
+  position: relative;
+  padding: 0;
+  height: min(82svh, 34rem);
+  min-height: 0;
+}
+
+@media (min-width: 1024px) {
+  .box.useless-box {
+    height: auto;
+    aspect-ratio: 10 / 9;
+    max-height: 46rem;
+  }
+}
+
+.useless-win {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-paper);
+  container-type: inline-size;
+}
+
+.useless-win.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+}
+
+@media (min-width: 640px) {
+  .useless-win.is-expanded {
+    inset: 2.5rem;
+    border: 1px solid var(--color-line);
+  }
+}
+
+.useless-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.useless-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+  height: 3rem;
+  padding-left: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.useless-ctl {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.useless-ctl:hover,
+.useless-ctl:focus-visible,
+.useless-start:hover,
+.useless-start:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.useless-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Asleep: the picture, a line about it, Start. */
+.useless-idle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.useless-start {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+/* Over a running small window until it is clicked: the page keeps its scroll. */
+.useless-guard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.useless-guard span {
+  padding: 0.35rem 0.7rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+
+/* ---- Flight radar ---- */
+
+.radar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.radar-map {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.radar-map > .radar-holder,
+.radar-map > canvas.radar-scope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.radar-map > canvas.radar-scope {
+  pointer-events: none;
+}
+
+.radar-map.is-pointing .maplibregl-canvas-container {
+  cursor: pointer;
+}
+
+/* Everything about the plane under the pointer. Placed every frame from radar.tsx. */
+.radar-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.radar-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.radar-btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.radar-btn:hover,
+.radar-btn:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  outline: none;
+}
+
+.radar-recentre {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+}
+
+/* The map's credits, where maps keep them. */
+.radar-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.15rem 0.4rem;
+  font-size: 10px;
+  line-height: 1.4;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* The bar under the map: how many planes, the closest one, and the list's switch. */
+.radar-side {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.radar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+/* The list slides up out of the bar, over the map. Shut, it has no height. */
+.radar-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  display: grid;
+  grid-template-rows: 0fr;
+  background: var(--color-paper);
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radar-drawer.is-open {
+  grid-template-rows: 1fr;
+}
+
+.radar-drawer > div {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.radar-list {
+  max-height: min(40svh, 22rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.radar-row {
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: default;
+}
+
+.radar-row:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.radar-row:hover .soft {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.radar-row > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.radar-foot {
+  flex: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Wide enough (expanded, or a big screen): the list is a column on the right. */
+@container (min-width: 760px) {
+  .radar-drawer {
+    left: auto;
+    width: 24rem;
+    border-left: 1px solid var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-drawer {
+    transition: none;
+  }
+}
+
+/* ---- Wavy shader ---- */
+
+.useless-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}

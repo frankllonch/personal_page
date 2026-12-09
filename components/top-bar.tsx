@@ -8,6 +8,8 @@ const NAV = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
+  // Does not fit next to the links on a tablet, so it only shows from `lg` up.
+  { label: "Useless stuff", href: "#useless", wide: true },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -31,7 +33,7 @@ export default function TopBar() {
           </Link>
           <nav className="hidden md:flex items-center gap-6 label">
             {NAV.map((n) => (
-              <a key={n.href} href={n.href}>
+              <a key={n.href} href={n.href} className={"wide" in n ? "hidden lg:inline whitespace-nowrap" : undefined}>
                 <ScrambledText radius={20} duration={0.4} speed={0.5} scrambleChars="*">
                   {n.label}
                 </ScrambledText>
