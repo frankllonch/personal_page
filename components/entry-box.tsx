@@ -5,11 +5,11 @@ import type { Entry } from "@/lib/data";
 /** A job or a school in the hairline grid. */
 export default function EntryBox({ entry }: { entry: Entry }) {
   return (
-    <a href={entry.href} target="_blank" rel="noopener noreferrer" className="box">
+    <a href={entry.href} target="_blank" rel="noopener noreferrer" className="box group">
       <div className="flex items-center justify-between gap-4">
         <span className="label soft">{entry.period}</span>
-        <span className="relative h-8 w-8 overflow-hidden bg-white">
-          <Image src={entry.image} alt="" fill sizes="32px" className="object-cover" />
+        <span className="relative h-8 w-8 overflow-hidden">
+          <Image src={entry.image} alt="" fill sizes="32px" className={`object-cover${entry.invertOnHover ? " group-hover:invert group-focus-visible:invert" : ""}`} />
         </span>
       </div>
       <h3 className="mt-6 font-bold text-xl sm:text-2xl leading-[1.05] tracking-tight">
