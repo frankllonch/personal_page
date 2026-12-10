@@ -457,12 +457,12 @@ li:last-child > .layers-item {
 }
 
 .fx-row .fx-stage {
-  height: 13rem;
+  height: 11rem;
 }
 
 /* The menu switchover: the bar, and the page's block hanging from the top edge. */
 .fx-current {
-  --bar-top: 2.4rem;
+  --bar-top: 1.55rem;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -485,8 +485,8 @@ li:last-child > .layers-item {
   padding: 0;
   border: 0;
   background: none;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 15px;
+  line-height: 1.2;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fx-ink);
@@ -504,7 +504,8 @@ li:last-child > .layers-item {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: calc(-1 * var(--bar-top)) -0.55em -0.35em;
+  /* Tight to the name: a hair either side and under it, and up past the top edge. */
+  inset: calc(-1 * var(--bar-top)) -0.22em -0.12em -0.3em;
   background: var(--fx-paint);
   animation: fx-swatch-drop 0.46s var(--fx-ease) both;
 }

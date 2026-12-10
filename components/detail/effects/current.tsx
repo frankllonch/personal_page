@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { nextHue } from "./shared";
 
-const MENU = ["Color Chart", "Commissioned", "Exhibitions", "Artwork", "About"] as const;
+/** Placeholder names: the effect is the block, not the sections. */
+const MENU = ["Lorem", "Ipsum", "Dolor", "Sit Amet", "Consectetur"] as const;
 /** How long the old block takes to lift away, as `fx-swatch-lift` runs it. */
 const LIFT_MS = 340;
 

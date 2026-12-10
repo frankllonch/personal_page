@@ -24,13 +24,6 @@ interface Effect {
 
 const EFFECTS: readonly Effect[] = [
   {
-    name: "The menu switchover",
-    hint: ["Click another page", "Tap another page"],
-    how: "The page you are on hangs from the top of the window as a block of colour, its name knocked out in white. Leaving lifts the block away and the next page drops its own, in a colour drawn fresh from the list.",
-    bar: true,
-    demo: <Current />,
-  },
-  {
     name: "The pile",
     hint: ["Scroll inside, push them around", "Scroll inside"],
     how: "The grid is the real layout. The pile is one transform per tile that the scroll eases to nothing, never faster than 1.2 seconds however hard you scroll. While they wait, they float.",
@@ -91,6 +84,13 @@ const EFFECTS: readonly Effect[] = [
     hint: ["Press 24, 60 or 154", "Tap 24, 60 or 154"],
     how: "One variable, the row height, changes. Every tile's old and new place is measured and it travels between them in half a second.",
     demo: <Density />,
+  },
+  {
+    name: "The menu switchover",
+    hint: ["Click another page", "Tap another page"],
+    how: "The page you are on hangs from the top of the window as a block of colour, its name knocked out in white. Leaving lifts the block away and the next page drops its own, in a colour drawn fresh from the list.",
+    bar: true,
+    demo: <Current />,
   },
 ];
 
