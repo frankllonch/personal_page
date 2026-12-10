@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import "./useless.css";
+import { useContent } from "@/lib/i18n";
 
 /** What a running window tells the thing inside it. */
 export type WindowState = {
@@ -38,6 +39,7 @@ export default function UselessWindow({
   thumb: string;
   children: (state: WindowState) => ReactNode;
 }) {
+  const t = useContent().ui.useless;
   const box = useRef<HTMLDivElement>(null);
   const [running, setRunning] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -116,11 +118,11 @@ export default function UselessWindow({
                 type="button"
                 className="useless-ctl"
                 onClick={() => setExpanded(!expanded)}
-                aria-label={expanded ? "Shrink back into the page" : "Expand over the page"}
+                aria-label={expanded ? t.shrink : t.expand}
               >
                 <Arrows inward={expanded} />
               </button>
-              <button type="button" className="useless-ctl" onClick={stop} aria-label="Close">
+              <button type="button" className="useless-ctl" onClick={stop} aria-label={t.close}>
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M3 3l10 10M13 3L3 13" />
                 </svg>
@@ -135,7 +137,7 @@ export default function UselessWindow({
               {children({ expanded, visible, escape })}
               {!expanded && !engaged && (
                 <button type="button" className="useless-guard" onClick={() => setEngaged(true)}>
-                  <span className="label">Click to play</span>
+                  <span className="label">{t.clickToPlay}</span>
                 </button>
               )}
             </>
@@ -152,7 +154,7 @@ export default function UselessWindow({
                     setEngaged(true);
                   }}
                 >
-                  Start
+                  {t.start}
                 </button>
               </div>
             </>

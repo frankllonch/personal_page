@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import ScrambledText from "@/components/wierdtext";
-import { site } from "@/lib/data";
+import LangToggle from "@/components/lang-toggle";
+import { useContent } from "@/lib/i18n";
 
 const NAV = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Education", href: "/#education" },
+  { key: "projects", href: "/#projects" },
+  { key: "experience", href: "/#experience" },
+  { key: "education", href: "/#education" },
   // Does not fit next to the links on a tablet, so it only shows from `lg` up.
-  { label: "Useless stuff", href: "/#useless", wide: true },
-  { label: "Contact", href: "/#contact" },
-];
+  { key: "useless", href: "/#useless", wide: true },
+  { key: "contact", href: "/#contact" },
+] as const;
 
 /**
  * The signature, the sections, the links — fixed over the page with nothing
@@ -20,6 +21,7 @@ const NAV = [
  * inverted box, an image), instead of sitting on a strip of its own.
  */
 export default function TopBar() {
+  const { site, ui } = useContent();
   return (
     <header className="fixed top-0 inset-x-0 z-50 mix-blend-difference text-white">
       <div className="px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-6">
@@ -35,14 +37,15 @@ export default function TopBar() {
             {NAV.map((n) => (
               <a key={n.href} href={n.href} className={"wide" in n ? "hidden lg:inline whitespace-nowrap" : undefined}>
                 <ScrambledText radius={20} duration={0.4} speed={0.5} scrambleChars="*">
-                  {n.label}
+                  {ui.nav[n.key]}
                 </ScrambledText>
               </a>
             ))}
           </nav>
         </div>
         <div className="flex items-center gap-4 sm:gap-6 label">
-          {site.links.filter((l) => l.label !== "Instagram").map((l) => (
+          <LangToggle />
+          {site.links.filter((l) => l.key !== "Instagram").map((l) => (
             <a key={l.href} href={l.href} target={l.href.startsWith("/") || l.href.startsWith("mailto") ? undefined : "_blank"} rel="noopener noreferrer">
               <ScrambledText radius={20} duration={0.4} speed={0.5} scrambleChars="*">
                 {l.label}

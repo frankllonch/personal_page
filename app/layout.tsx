@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Loader from "@/components/loader";
 import TopBar from "@/components/top-bar";
+import { LangProvider } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "Frank Llonch — Mathematical Engineer",
@@ -22,8 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Loader />
-        <TopBar />
-        {children}
+        <LangProvider>
+          <TopBar />
+          {children}
+        </LangProvider>
       </body>
     </html>
   );
