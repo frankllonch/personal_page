@@ -61,6 +61,16 @@ export const projects: readonly Project[] = [
     status: "new",
   },
   {
+    slug: "drawings",
+    kind: "personal",
+    title: "Personal Gallery",
+    description:
+      "A personal project to create a new way to display my art and innovate in the art of portfolio making.",
+    link: "https://onlyfranks.space",
+    year: "Ongoing",
+    tags: ["Painting", "Animation"],
+  },
+  {
     slug: "ocean-ecostructures-tfg",
     kind: "tfg",
     title: "Biodiversity to Balance Sheet",
@@ -119,15 +129,5 @@ export const projects: readonly Project[] = [
     link: "https://github.com/frankllonch/netflixpocho",
     year: "2023",
     tags: ["Web", "Streaming"],
-  },
-  {
-    slug: "drawings",
-    kind: "personal",
-    title: "Personal Gallery",
-    description:
-      "A personal project to create a new way to display my art and innovate in the art of portfolio making.",
-    link: "https://onlyfranks.space",
-    year: "Ongoing",
-    tags: ["Painting", "Animation"],
   },
 ];
