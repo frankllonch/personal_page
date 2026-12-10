@@ -58,7 +58,7 @@ export interface Entry {
   note: string;
   href: string;
   image: string;
-  /** White logo on transparent: flip it to black when the box turns white on hover. */
+  /** White logo on transparent: flip it to black wherever its box is white (hover, or the white tshirt). */
   invertOnHover?: boolean;
 }
 

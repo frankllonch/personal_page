@@ -47,6 +47,18 @@
   display: none;
 }
 
+/* A white logo (entry.invertOnHover) turns black on a white box: on hover in
+   the black tshirt, at rest in the white one. */
+.group:hover .logo-flip,
+.group:focus-visible .logo-flip,
+:root[data-theme="light"] .logo-flip {
+  filter: invert(1);
+}
+:root[data-theme="light"] .group:hover .logo-flip,
+:root[data-theme="light"] .group:focus-visible .logo-flip {
+  filter: none;
+}
+
 @layer base {
   html {
     background: var(--color-paper);
