@@ -111,16 +111,6 @@ export const projects: readonly Project[] = [
     tags: ["Deep learning", "Streamlit", "Health"],
   },
   {
-    slug: "bbva-vs-santander",
-    kind: "uni",
-    title: "BBVA vs Santander",
-    description:
-      "Daily stock forecasting for Spain's two banking heavyweights. LSTMs, GRUs, a pipeline, and far too many CSVs.",
-    link: "https://github.com/frankllonch/BBVAvsSantander",
-    year: "2023",
-    tags: ["Time series", "LSTM", "Streamlit"],
-  },
-  {
     slug: "dumbnetflix",
     kind: "personal",
     title: "DumbNetflix",
