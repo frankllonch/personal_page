@@ -30,7 +30,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const next = details[(details.indexOf(detail) + 1) % details.length];
 
   return (
-    <main className="mx-auto max-w-[1600px] px-4 sm:px-6 pt-12" style={{ "--accent": detail.accent } as React.CSSProperties}>
+    <main className="px-4 sm:px-6 lg:px-8 pt-12" style={{ "--accent": detail.accent } as React.CSSProperties}>
       <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
         <div className="flex items-baseline justify-between gap-6 label soft">
           <Link href="/#projects">← Projects</Link>

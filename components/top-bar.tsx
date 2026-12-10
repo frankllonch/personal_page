@@ -22,7 +22,7 @@ const NAV = [
 export default function TopBar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 mix-blend-difference text-white">
-      <div className="mx-auto max-w-[1600px] px-4 sm:px-6 h-12 flex items-center justify-between gap-6">
+      <div className="px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-6">
         <div className="flex items-center gap-6 md:gap-10 min-w-0">
           {/* THE SIGNATURE — size and weight live on this line: text-3xl / sm:text-4xl
               (Tailwind sizes) and font-black (Inter 900). */}
