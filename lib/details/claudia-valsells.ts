@@ -33,7 +33,7 @@ export const claudiaValsells: ProjectDetail = {
       type: "custom",
       component: "effects-grid",
       title: "The details, live",
-      note: "Ten of them, running here. The colour blocks stand in for paintings.",
+      note: "Eleven of them, running here. The colour blocks stand in for paintings.",
     },
   ],
   ask: "Are you an artist, a studio or a gallery and want a site that moves like this? Write to me.",

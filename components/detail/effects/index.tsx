@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Ball from "./ball";
+import Current from "./current";
 import Density from "./density";
 import More from "./more";
 import Name from "./name";
@@ -16,6 +17,8 @@ interface Effect {
   /** How it is done, in one line. */
   how: string;
   wide?: boolean;
+  /** The whole row, and a shorter window. */
+  bar?: boolean;
   demo: ReactNode;
 }
 
@@ -82,6 +85,13 @@ const EFFECTS: readonly Effect[] = [
     how: "One variable, the row height, changes. Every tile's old and new place is measured and it travels between them in half a second.",
     demo: <Density />,
   },
+  {
+    name: "The menu switchover",
+    hint: ["Click another page", "Tap another page"],
+    how: "The page you are on hangs from the top of the window as a block of colour, its name knocked out in white. Leaving lifts the block away and the next page drops its own, in a colour drawn fresh from the list.",
+    bar: true,
+    demo: <Current />,
+  },
 ];
 
 /**
@@ -92,7 +102,7 @@ export default function EffectsGrid() {
   return (
     <div className="fx-grid">
       {EFFECTS.map((fx, i) => (
-        <article key={fx.name} className={fx.wide ? "fx-cell fx-wide" : "fx-cell"}>
+        <article key={fx.name} className={fx.bar ? "fx-cell fx-row" : fx.wide ? "fx-cell fx-wide" : "fx-cell"}>
           <div className="fx-stage">{fx.demo}</div>
           <div className="fx-cap">
             <div className="flex items-baseline justify-between gap-4 label">
