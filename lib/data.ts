@@ -8,7 +8,7 @@ export const site = {
   signature: "frank",
   /** The big statement at the top: who, where, what — in three sentences. */
   statement:
-    "Hello world, welcome to the best and most accurate website about me out there. I am Frank, a mathematical engineer in Barcelona who helps small and medium businesses put AI to work, and who designs websites for creatives and artists. I like problems that start messy and end as something you can actually run: an assistant, a pipeline, a site. If you have one of those, contact me and let's create.",
+    "Hi, thank you for coming! Let me introduce myself: I am Frank, a maths graduate based in Barcelona. I specialize in making AI tools that are reliable, useful and tailored to small and medium businesses, turning repetitive, months-long work into just a few clicks. I am also entering the world of portfolio making for artists and creatives, as a way to explore my creative side through my technical know-how. Take a look at my projects, and please contact me if you feel my work could interest you!",
   /** Short facts under the statement. */
   facts: [
     { label: "Based", value: "Barcelona" },
@@ -58,6 +58,8 @@ export interface Entry {
   note: string;
   href: string;
   image: string;
+  /** White logo on transparent: flip it to black when the box turns white on hover. */
+  invertOnHover?: boolean;
 }
 
 export const works: readonly Entry[] = [
@@ -77,7 +79,7 @@ export const works: readonly Entry[] = [
     period: "2025",
     note: "Summers teaching open-water courses. The best lesson in explaining complicated things calmly.",
     href: "https://www.diveinnmenorca.com/",
-    image: "/images/diveinn.jpeg",
+    image: "/images/diveinn-mark.png",
   },
   {
     name: "DeNexus",
@@ -86,7 +88,7 @@ export const works: readonly Entry[] = [
     period: "2023",
     note: "On-chain and market data for cyber-risk models: scraping, cleaning, and learning what a good dataset costs.",
     href: "https://www.denexus.io/",
-    image: "/images/denexus.png",
+    image: "/images/denexus-bright.png",
   },
 ];
 
@@ -98,7 +100,7 @@ export const education: readonly Entry[] = [
     period: "2026",
     note: "A semester of mathematics in Portuguese, and of Salvador.",
     href: "https://www2.ubu.es/masted/es/universidade-federal-da-bahia",
-    image: "/images/bahia1.png",
+    image: "/images/ufba.png",
   },
   {
     name: "Ocean Ecostructures",
@@ -107,7 +109,7 @@ export const education: readonly Entry[] = [
     period: "2025 — 2026",
     note: "Cloud analytics and AI for marine biodiversity: turning monitoring data from artificial reefs into something a biologist can act on.",
     href: "https://oceanecostructures.com/",
-    image: "/images/ocean1.png",
+    image: "/images/ocean-ecostructures.png",
   },
   {
     name: "Universidad Alfonso X el Sabio",
@@ -116,6 +118,7 @@ export const education: readonly Entry[] = [
     period: "2022 — 2026",
     note: "Statistics, optimisation, machine learning, and enough programming to ship what the maths says.",
     href: "https://www.uax.com/",
-    image: "/images/uax-logo.png",
+    image: "/images/uax-logo-alpha.png",
+    invertOnHover: true,
   },
 ];
