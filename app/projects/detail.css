@@ -505,7 +505,7 @@ li:last-child > .layers-item {
   position: absolute;
   z-index: -1;
   /* Tight to the name: a hair either side and under it, and up past the top edge. */
-  inset: calc(-1 * var(--bar-top)) -0.22em -0.12em -0.3em;
+  inset: calc(-1 * var(--bar-top)) -0.02em -0.08em -0.12em;
   background: var(--fx-paint);
   animation: fx-swatch-drop 0.46s var(--fx-ease) both;
 }

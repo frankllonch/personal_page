@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { nextHue } from "./shared";
 
 /** Placeholder names: the effect is the block, not the sections. */
-const MENU = ["Lorem", "Ipsum", "Dolor", "Sit Amet", "Consectetur"] as const;
+const MENU = ["Lorem", "Ipsum", "Dolor", "Sit", "Amet", "Consectetur", "Adipiscing", "Elit", "Sed", "Tempor"] as const;
 /** How long the old block takes to lift away, as `fx-swatch-lift` runs it. */
 const LIFT_MS = 340;
 
@@ -14,7 +14,7 @@ const LIFT_MS = 340;
  * away; the next page drops its own, in another colour from the list.
  */
 export default function Current() {
-  const [at, setAt] = useState(1);
+  const [at, setAt] = useState(2);
   const [leaving, setLeaving] = useState(-1);
   const [paint, setPaint] = useState("#82ad7b");
   const timer = useRef(0);
