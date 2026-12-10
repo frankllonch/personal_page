@@ -7,7 +7,7 @@ export const TSHIRT_KEY = "tshirt";
 
 /**
  * Black tshirt / white tshirt: the dark/light switch. The label names the
- * tshirt you have on; the outline is hollow, so in the top bar's difference
+ * tshirt you'd change into; the outline is hollow, so in the top bar's difference
  * blend it is filled by the page itself, black or white. Which label shows is
  * decided in CSS (`.when-dark` / `.when-light` in globals.css), so the server
  * render is right whichever tshirt the visitor wore last time.
@@ -39,7 +39,7 @@ export default function ThemeToggle() {
         <span className="sr-only">Dark mode on. Switch to the white tshirt</span>
         <span aria-hidden="true" className="hidden sm:block">
           <ScrambledText radius={20} duration={0.4} speed={0.5} scrambleChars="*">
-            Black tshirt
+            White tshirt
           </ScrambledText>
         </span>
       </span>
@@ -47,7 +47,7 @@ export default function ThemeToggle() {
         <span className="sr-only">Light mode on. Switch to the black tshirt</span>
         <span aria-hidden="true" className="hidden sm:block">
           <ScrambledText radius={20} duration={0.4} speed={0.5} scrambleChars="*">
-            White tshirt
+            Black tshirt
           </ScrambledText>
         </span>
       </span>
