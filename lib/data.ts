@@ -8,7 +8,7 @@ export const site = {
   signature: "frank",
   /** The big statement at the top: who, where, what — in three sentences. */
   statement:
-    "Hi, thank you for coming! Let me introduce myself: I am Frank, a maths graduate based in Barcelona. I specialize in making AI tools that are reliable, useful and tailored to small and medium businesses, turning repetitive, months-long work into just a few clicks. I am also entering the world of portfolio making for artists and creatives, as a way to explore my creative side through my technical know-how. Take a look at my projects, and please contact me if you feel my work could interest you!",
+    "I am Frank, a maths graduate based in Barcelona. I specialize in making AI tools that are reliable, useful and tailored to small and medium businesses, turning repetitive, months-long work into just a few clicks. I am also entering the world of portfolio making for artists and creatives, as a way to explore my creative side through my technical know-how. Take a look and please contact me if you feel my work could interest you!",
   /** Short facts under the statement. */
   facts: [
     { label: "Based", value: "Barcelona" },
