@@ -11,11 +11,14 @@ export interface Project {
   /** Stack, three words at most each. */
   tags: readonly string[];
   status?: "new" | "upcoming";
+  /** Whose work it was; drawn as the coloured tag in the box's corner. */
+  kind: "personal" | "client" | "uni" | "tfg";
 }
 
 export const projects: readonly Project[] = [
   {
     slug: "tariff-to-erp",
+    kind: "client",
     title: "Tariff to ERP",
     description:
       "Suppliers send price lists in every format. This reads them, matches 15,000 lines by exact rules, and updates the ERP with an undo button.",
@@ -26,6 +29,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "tariff-generator",
+    kind: "client",
     title: "Tariff Generator",
     description:
       "A lighting brand kept its prices in six spreadsheets. Now one Excel and one page make all five price lists, in two languages, with photos.",
@@ -36,6 +40,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "claudia-valsells",
+    kind: "client",
     title: "Claudia Valsells",
     description:
       "A painter's site where 273 works gather in one pile and deal out into a grid as you scroll. No framework, and she still publishes from WordPress.",
@@ -46,6 +51,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "personal-page",
+    kind: "personal",
     title: "This Page",
     description:
       "The site you are reading. One page, Inter, a few lines, and a text scramble that refuses to leave.",
@@ -56,6 +62,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "ocean-ecostructures-tfg",
+    kind: "tfg",
     title: "Biodiversity to Balance Sheet",
     description:
       "A model that turns reef biodiversity data into euros, five ways, for ports and marinas. Degree thesis with Ocean Ecostructures.",
@@ -65,6 +72,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "ticketator",
+    kind: "personal",
     title: "Ticketator",
     description:
       "Photograph a receipt, forget about it. n8n reads it, Firestore keeps it, Drive files it. Expense tracking for people who hate expense tracking.",
@@ -74,6 +82,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "testifier-ai",
+    kind: "personal",
     title: "Testifier AI",
     description:
       "Built to survive exam season: generates, grades and explains questions on AI and tech. A study partner that never gets tired of you.",
@@ -83,6 +92,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "ww2-rag",
+    kind: "uni",
     title: "WW2 RAG Chat",
     description:
       "A retrieval-augmented chatbot about the Second World War. Over-engineered for a history question, which was the point.",
@@ -92,24 +102,27 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "melanomapp",
+    kind: "uni",
     title: "MelanomApp",
     description:
       "A classifier for skin lesions wrapped in a Streamlit app. Useful, a little frightening, more accurate than it has any right to be.",
-    link: "https://melanomapp.streamlit.app",
+    link: "https://github.com/frankllonch/melanomator",
     year: "2024",
     tags: ["Deep learning", "Streamlit", "Health"],
   },
   {
     slug: "bbva-vs-santander",
+    kind: "uni",
     title: "BBVA vs Santander",
     description:
       "Daily stock forecasting for Spain's two banking heavyweights. LSTMs, GRUs, a pipeline, and far too many CSVs.",
-    link: "https://bbvavssantander.streamlit.app",
+    link: "https://github.com/frankllonch/BBVAvsSantander",
     year: "2023",
     tags: ["Time series", "LSTM", "Streamlit"],
   },
   {
     slug: "dumbnetflix",
+    kind: "personal",
     title: "DumbNetflix",
     description:
       "Netflix with the cleverness removed: the same films, no autoplay, no ads, nobody asking whether you are still watching.",
@@ -119,10 +132,11 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "drawings",
-    title: "Arts and Crafts",
+    kind: "personal",
+    title: "Personal Gallery",
     description:
-      "Paintings, sketches and the first animations. Coding is not the only thing these hands do.",
-    link: "https://www.instagram.com/notonlyfranks/",
+      "A personal project to create a new way to display my art and innovate in the art of portfolio making.",
+    link: "https://onlyfranks.space",
     year: "Ongoing",
     tags: ["Painting", "Animation"],
   },

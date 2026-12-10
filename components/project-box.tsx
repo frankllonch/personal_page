@@ -8,19 +8,26 @@ const STATUS: Record<NonNullable<Project["status"]>, string> = {
   upcoming: "Upcoming",
 };
 
+const KIND: Record<Project["kind"], string> = {
+  personal: "Personal",
+  client: "Client",
+  uni: "Uni work",
+  tfg: "TFG",
+};
+
 /**
  * One project in the hairline grid. With a detail page it opens that page,
  * carries a square in the project's colour and inverts to that colour;
  * without one it opens the project's link and inverts to white.
  */
-export default function ProjectBox({ project, index }: { project: Project; index: number }) {
+export default function ProjectBox({ project }: { project: Project }) {
   const detail = getDetail(project.slug);
   const Box = detail ? Link : "a";
   const to = detail ? { href: `/projects/${project.slug}` } : { href: project.link, target: "_blank", rel: "noopener noreferrer" };
   return (
     <Box {...to} className="box" style={detail && ({ "--box-accent": detail.accent } as React.CSSProperties)}>
-      <div className="flex items-baseline justify-between label soft">
-        <span>{String(index + 1).padStart(2, "0")}</span>
+      <span className={`box-kind box-kind-${project.kind} label`}>{KIND[project.kind]}</span>
+      <div className="flex items-baseline justify-end label soft">
         <span>{project.status ? STATUS[project.status] : project.year}</span>
       </div>
       <h3 className="mt-6 mb-3 font-bold text-2xl sm:text-[1.7rem] leading-[1.05] tracking-tight">
