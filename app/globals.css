@@ -122,6 +122,25 @@ a.box:focus-visible .box-mark {
   background: var(--color-paper);
 }
 
+/* Whose work a project was: a colour block in the box's top-left corner,
+   flush with the two walls, in place of a number. */
+a.box:has(.box-kind) {
+  position: relative;
+}
+
+.box-kind {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.3rem 0.55rem;
+  color: #000;
+}
+
+.box-kind-personal { background: #FFD43B; }
+.box-kind-client { background: #FF5FA2; }
+.box-kind-uni { background: #9A8CFF; }
+.box-kind-tfg { background: #3DDC97; }
+
 /* The arrow in a box's corner turns half a circle on hover. */
 .box-arrow {
   display: inline-block;

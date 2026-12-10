@@ -53,8 +53,8 @@ export default function Home() {
       {/* PROJECTS */}
       <Section id="projects" index="01" title="Projects">
         <div className="boxes grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {projects.map((p, i) => (
-            <ProjectBox key={p.slug} project={p} index={i} />
+          {projects.map((p) => (
+            <ProjectBox key={p.slug} project={p} />
           ))}
         </div>
       </Section>
