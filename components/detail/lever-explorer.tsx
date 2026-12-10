@@ -76,7 +76,7 @@ export default function LeverExplorer() {
                     {eur(v)} <span className="label soft ml-2">{share < 0.01 ? "<1" : Math.round(share * 100)}%</span>
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 bg-white/10">
+                <div className="mt-1.5 h-2 bg-ink/10">
                   <div className="lever-bar h-full bg-(--accent)" style={{ width: `${Math.max(share * 100, 0.6)}%` }} />
                 </div>
               </li>
@@ -116,14 +116,14 @@ export function ReefGap() {
           </div>
           <div className="mt-6 label soft">Reef condition, out of 5</div>
           <div className="mt-1 flex items-center gap-3">
-            <div className="h-2 flex-1 bg-white/10">
-              <div className="h-full bg-white" style={{ width: `${(s.benthic / 5) * 100}%` }} />
+            <div className="h-2 flex-1 bg-ink/10">
+              <div className="h-full bg-ink" style={{ width: `${(s.benthic / 5) * 100}%` }} />
             </div>
             <span className="w-16 text-right font-bold tabular-nums">{s.benthic.toFixed(2)}</span>
           </div>
           <div className="mt-5 label soft">Value per unit, per year</div>
           <div className="mt-1 flex items-center gap-3">
-            <div className="h-2 flex-1 bg-white/10">
+            <div className="h-2 flex-1 bg-ink/10">
               <div className="h-full bg-(--accent)" style={{ width: `${(perUnit[i] / top) * 100}%` }} />
             </div>
             <span className="w-16 text-right font-bold tabular-nums text-(--accent)">{eur(perUnit[i])}</span>

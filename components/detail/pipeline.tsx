@@ -49,12 +49,30 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
     if (!ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const css = getComputedStyle(root);
-    const tone = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-    const GO = tone("--accent", "#fff");
-    const WAIT = tone("--tone-wait", "#fff");
-    const BAD = tone("--tone-bad", "#fff");
-    const MUTED = tone("--tone-muted", "rgba(255,255,255,0.45)");
+    // Colours come from the page's variables, resolved by a probe so the canvas
+    // gets plain rgb, and read again when the tshirt changes.
+    const probe = document.createElement("i");
+    probe.hidden = true;
+    root.appendChild(probe);
+    const tone = (name: string) => {
+      probe.style.color = `var(${name})`;
+      return getComputedStyle(probe).color;
+    };
+    let GO = "", WAIT = "", BAD = "", MUTED = "", INK = "", LINE = "";
+    const readTones = () => {
+      GO = tone("--accent");
+      WAIT = tone("--tone-wait");
+      BAD = tone("--tone-bad");
+      MUTED = tone("--tone-muted");
+      INK = tone("--color-ink");
+      LINE = tone("--color-line");
+    };
+    readTones();
+    const themeWatch = new MutationObserver(() => {
+      readTones();
+      if (still) draw();
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const lastExit = block.stages.reduce((last, st, i) => (st.exits?.length ? i : last), -1);
 
     let nodes: Pt[] = [];
@@ -162,7 +180,7 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
       ctx.clearRect(0, 0, w, h);
       if (nodes.length < n + 2) return;
 
-      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.strokeStyle = LINE;
       ctx.lineWidth = 1;
       ctx.beginPath();
       nodes.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
@@ -184,7 +202,7 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
         }
         ctx.beginPath();
         ctx.arc(x, y, 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = d.wait > 0 ? WAIT : d.exit ? (d.bad ? BAD : MUTED) : d.through ? GO : "#fff";
+        ctx.fillStyle = d.wait > 0 ? WAIT : d.exit ? (d.bad ? BAD : MUTED) : d.through ? GO : INK;
         ctx.fill();
       }
     };
@@ -197,7 +215,11 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
       // No motion: play the run to its end at once and show the totals.
       for (let i = 0; i < 4000 && (spawned < block.total || dots.length); i++) step(50);
       draw();
-      return () => ro.disconnect();
+      return () => {
+        ro.disconnect();
+        themeWatch.disconnect();
+        probe.remove();
+      };
     }
 
     let raf = 0;
@@ -222,6 +244,8 @@ export default function Pipeline({ block }: { block: PipelineBlock }) {
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
+      themeWatch.disconnect();
+      probe.remove();
     };
   }, [block, n]);
 

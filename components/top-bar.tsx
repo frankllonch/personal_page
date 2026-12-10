@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ScrambledText from "@/components/wierdtext";
+import ThemeToggle from "@/components/theme-toggle";
 import { site } from "@/lib/data";
 
 const NAV = [
@@ -49,6 +50,7 @@ export default function TopBar() {
               </ScrambledText>
             </a>
           ))}
+          <ThemeToggle />
         </div>
       </div>
     </header>

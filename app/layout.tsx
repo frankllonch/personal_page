@@ -11,8 +11,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* The white tshirt, put back on before the first paint so a returning visitor sees no flash of black. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("tshirt")==="white")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
         {/* The first sprite gates the intro animation, so fetch it with the document. */}
         <link rel="preload" as="image" href="/loader/car-00.webp" type="image/webp" />
         {/* The overlay is removed by its own script; without JS it must not trap the page. */}

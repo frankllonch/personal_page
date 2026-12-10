@@ -6,9 +6,19 @@
  */
 
 main {
+  --accent: var(--accent-base);
   --tone-wait: #ffb020;
   --tone-bad: #ff4d4d;
   --tone-muted: rgba(255, 255, 255, 0.45);
+}
+
+/* White tshirt: accents are picked to read on black, so on white each one
+   keeps its hue and chroma but is held to a lightness black type still sits on. */
+:root[data-theme="light"] main {
+  --accent: oklch(from var(--accent-base) min(l, 0.6) c h);
+  --tone-wait: #c77800;
+  --tone-bad: #d92b2b;
+  --tone-muted: rgba(0, 0, 0, 0.45);
 }
 
 /* ── Pipeline ─────────────────────────────────────────────────────────── */
@@ -232,7 +242,7 @@ main {
   inset: 0;
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--color-ink);
-  background-color: rgba(0, 0, 0, 0.78);
+  background-color: color-mix(in srgb, var(--color-paper) 78%, transparent);
   transform: translateZ(calc(((var(--layers-n) - 1) / 2 - var(--i)) * var(--gap)));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
 }
@@ -240,7 +250,7 @@ main {
 .layers-plane[data-active] {
   border-color: var(--accent);
   background-color: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
   transform: translateZ(calc(((var(--layers-n) - 1) / 2 - var(--i)) * var(--gap) + var(--gap) * 0.45));
 }
 
@@ -269,7 +279,7 @@ main {
 }
 
 .layers-solid {
-  background-color: rgba(60, 60, 60, 0.9);
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--color-ink) 24%, var(--color-paper)) 90%, transparent);
 }
 
 .layers-item {
@@ -293,7 +303,7 @@ li:last-child > .layers-item {
 .layers-item[data-active],
 .layers-item:focus-visible {
   background: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
   outline: none;
 }
 
@@ -374,7 +384,7 @@ li:last-child > .layers-item {
 .demo-btn:focus-visible {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
   outline: none;
 }
 
@@ -548,7 +558,7 @@ li:last-child > .layers-item {
 .tflow-step[data-active],
 .tflow-step:focus-visible {
   background: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
   outline: none;
 }
 
@@ -700,7 +710,7 @@ li:last-child > .layers-item {
 .tdemo-levels button:hover,
 .tdemo-levels button:focus-visible {
   background: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
   outline: none;
 }
 
@@ -782,7 +792,7 @@ li:last-child > .layers-item {
 .demo-btn.is-on {
   border-color: var(--accent);
   background: var(--accent);
-  color: var(--color-paper);
+  color: var(--color-on-accent);
 }
 
 .lever-bar {
@@ -808,6 +818,11 @@ li:last-child > .layers-item {
   grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--color-line);
   border-left: 1px solid var(--color-line);
+}
+
+/* On white the accent is already dark enough; lightening it would wash it out. */
+:root[data-theme="light"] .fx-grid {
+  --accent-hi: var(--accent);
 }
 
 .fx-cell {

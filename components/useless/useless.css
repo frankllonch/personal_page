@@ -46,7 +46,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(0, 0, 0, 0.78);
+  background: color-mix(in srgb, var(--color-paper) 78%, transparent);
 }
 
 .useless-bar {
@@ -97,7 +97,7 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.45);
+  background: color-mix(in srgb, var(--color-paper) 45%, transparent);
 }
 
 .useless-start {
@@ -181,7 +181,7 @@
   place-items: center;
   padding: 1rem;
   text-align: center;
-  background: rgba(0, 0, 0, 0.78);
+  background: color-mix(in srgb, var(--color-paper) 78%, transparent);
 }
 
 .radar-btn {
@@ -213,7 +213,7 @@
   padding: 0.15rem 0.4rem;
   font-size: 10px;
   line-height: 1.4;
-  background: rgba(0, 0, 0, 0.7);
+  background: color-mix(in srgb, var(--color-paper) 70%, transparent);
 }
 
 /* The bar under the map: how many planes, the closest one, and the list's switch. */
@@ -279,7 +279,7 @@
 }
 
 .radar-row:hover .soft {
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-paper-soft);
 }
 
 .radar-row > div {

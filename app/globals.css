@@ -20,6 +20,33 @@
   --color-paper: #000000;
 }
 
+/*
+ * The white tshirt. Black is the default and the only thing a first visit
+ * sees; the toggle in the top bar (components/theme-toggle.tsx) sets
+ * data-theme="light" on <html> and the two inks swap. Anything that sits on a
+ * colour (an accent, a kind tag) keeps black type in both.
+ */
+:root {
+  color-scheme: dark;
+  --color-paper-soft: rgba(0, 0, 0, 0.6);
+  --color-on-accent: #000000;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #000000;
+  --color-ink-soft: rgba(0, 0, 0, 0.6);
+  --color-line: rgba(0, 0, 0, 0.28);
+  --color-paper: #ffffff;
+  --color-paper-soft: rgba(255, 255, 255, 0.6);
+}
+
+/* Which label the toggle shows; CSS decides, so the server render is right for both. */
+:root[data-theme="light"] .when-dark,
+:root:not([data-theme="light"]) .when-light {
+  display: none;
+}
+
 @layer base {
   html {
     background: var(--color-paper);
@@ -96,7 +123,7 @@ a.box:focus-visible {
 
 a.box:hover .soft,
 a.box:focus-visible .soft {
-  color: rgba(0, 0, 0, 0.6);
+  color: var(--color-paper-soft);
 }
 
 .soft {
@@ -115,11 +142,17 @@ a.box:focus-visible .soft {
 a.box[style*="--box-accent"]:hover,
 a.box[style*="--box-accent"]:focus-visible {
   background: var(--box-accent);
+  color: var(--color-on-accent);
+}
+
+a.box[style*="--box-accent"]:hover .soft,
+a.box[style*="--box-accent"]:focus-visible .soft {
+  color: rgba(0, 0, 0, 0.6);
 }
 
 a.box:hover .box-mark,
 a.box:focus-visible .box-mark {
-  background: var(--color-paper);
+  background: var(--color-on-accent);
 }
 
 /* Whose work a project was: a colour block in the box's top-left corner,
