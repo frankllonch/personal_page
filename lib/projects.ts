@@ -43,7 +43,7 @@ export const projects: readonly Project[] = [
     kind: "client",
     title: "Claudia Valsells",
     description:
-      "A painter's site where 273 works gather in one pile and deal out into a grid as you scroll. No framework, and she still publishes from WordPress.",
+      "Web-portfolio for renowned artist Claudia Valsells from Barcelona, over 25 years of creative content organized in one place, my best work so far! Hope you like it (partner in crime: Laia Puig)",
     link: "https://www.claudiavalsells.com",
     year: "2026",
     tags: ["TypeScript", "WordPress", "No framework"],
@@ -54,7 +54,7 @@ export const projects: readonly Project[] = [
     kind: "personal",
     title: "This Page",
     description:
-      "The site you are reading. One page, Inter, a few lines, and a text scramble that refuses to leave.",
+      "This very page, steal my code if you want.",
     link: "https://github.com/frankllonch/personal_page",
     year: "2025",
     tags: ["Next.js", "Tailwind", "GSAP"],
@@ -112,7 +112,7 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "dumbnetflix",
-    kind: "personal",
+    kind: "uni",
     title: "DumbNetflix",
     description:
       "Netflix with the cleverness removed: the same films, no autoplay, no ads, nobody asking whether you are still watching.",
