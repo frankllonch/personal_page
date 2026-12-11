@@ -3,15 +3,13 @@ import ProjectBox from "@/components/project-box";
 import EntryBox from "@/components/entry-box";
 import UselessStuff from "@/components/useless/useless-stuff";
 import ScrambledText from "@/components/wierdtext";
-import Face from "@/components/face";
 import { projects } from "@/lib/projects";
 import { site, works, education } from "@/lib/data";
 
 /**
  * One page, top to bottom: a statement, the projects, where I have worked,
  * where I have studied, how to reach me. Everything on it is text in a
- * hairline grid; the only motion is the scramble on hover, and the cursor,
- * which is my head (components/face.tsx).
+ * hairline grid; the only motion is the scramble on hover.
  */
 export default function Home() {
   const year = new Date().getFullYear();
@@ -117,7 +115,6 @@ export default function Home() {
           </p>
         </div>
       </footer>
-      <Face />
     </main>
   );
 }

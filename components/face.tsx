@@ -7,7 +7,8 @@ import { onIntroDone } from "@/lib/intro";
  * The cursor: my head, a real 3D model drawn with the forty lines of WebGL
  * below and no library. It rides on the pointer in place of the arrow and
  * looks the way it is going: it turns left, right, up or down with the
- * movement, and comes back to face you when the pointer rests.
+ * movement, and comes back to face you when the pointer rests. Once it is
+ * still nothing is drawn until the pointer moves again.
  *
  * The model is built by scripts/build-head.py (see CLAUDE.md): a stack of rings
  * as wide as a front photo's outline and as deep as the side profile in a video
@@ -102,20 +103,25 @@ export default function Face() {
       el.style.transform = `translate3d(${x - el.offsetWidth / 2}px, ${y - el.offsetHeight * 0.47}px, 0)`;
     };
 
-    const tick = (now: number) => {
+    const tick = () => {
       raf = 0;
       if (!ready || !shown) return;
       vx += (x - lastX - vx) * 0.25;
       vy += (y - lastY - vy) * 0.25;
       lastX = x;
       lastY = y;
-      const t = now / 1000;
-      const toYaw = Math.max(-1, Math.min(1, vx / FULL)) * MAX_YAW + Math.sin(t * 0.6) * 0.035;
-      const toPitch = Math.max(-1, Math.min(1, vy / FULL)) * MAX_PITCH + Math.sin(t * 0.43 + 1) * 0.02;
+      const toYaw = Math.max(-1, Math.min(1, vx / FULL)) * MAX_YAW;
+      const toPitch = Math.max(-1, Math.min(1, vy / FULL)) * MAX_PITCH;
       // Quick to turn, slow to come back, so a short flick still reads as a look.
       yaw += (toYaw - yaw) * (Math.abs(toYaw) > Math.abs(yaw) ? 0.3 : 0.06);
       pitch += (toPitch - pitch) * (Math.abs(toPitch) > Math.abs(pitch) ? 0.3 : 0.06);
       draw();
+      // At rest and facing front there is nothing left to draw: stop until the pointer moves again.
+      if (Math.abs(vx) + Math.abs(vy) < 0.02 && Math.abs(yaw) + Math.abs(pitch) < 0.002) {
+        yaw = pitch = vx = vy = 0;
+        draw();
+        return;
+      }
       raf = requestAnimationFrame(tick);
     };
 
@@ -136,7 +142,10 @@ export default function Face() {
       x = e.clientX;
       y = e.clientY;
       place();
-      if (ready) show(true);
+      if (ready) {
+        show(true);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
     };
     // Leaving the window, or entering an iframe (the shader in section 04), where the page no longer hears the pointer.
     const onOut = (e: PointerEvent) => {

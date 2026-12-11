@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Loader from "@/components/loader";
 import TopBar from "@/components/top-bar";
+import Face from "@/components/face";
 
 export const metadata: Metadata = {
   title: "Frank Llonch — Mathematical Engineer",
@@ -30,6 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Loader />
         <TopBar />
         {children}
+        {/* The cursor, on every page. */}
+        <Face />
       </body>
     </html>
   );
