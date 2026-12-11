@@ -2,7 +2,7 @@ import type { ProjectDetail } from "./types";
 
 /**
  * Whalfred, the reminders assistant that lived in WhatsApp (2024 to 2025, closed for now). A team project
- * (the repo is private and not Frank's), so the page describes how it works
+ * (Jordi Llonch and Gabi Ferraté started it, Frank joined later; the repo is private and not Frank's), so the page describes how it works
  * and claims no numbers about users. The run in the pipeline is a simulation.
  */
 export const whalfred: ProjectDetail = {
@@ -11,12 +11,14 @@ export const whalfred: ProjectDetail = {
   accent: "#25D366",
   kicker: "Case study  ·  2024 — 2025  ·  Team project  ·  Closed for now",
   pitch:
-    "A reminders assistant that lived in WhatsApp. You texted it the way you would text a friend, \"call the dentist tomorrow at 9\", and at that time it texted you back. No app to install, nothing new to learn. We closed it in 2025; this is how it worked.",
+    "A reminders assistant that lived in WhatsApp. You texted it the way you would text a friend, \"call the dentist tomorrow at 9\", and at that time it texted you back. No app to install, nothing new to learn. Jordi Llonch and Gabi Ferraté started it and I joined in later. We closed it in 2025; this is how it worked.",
   facts: [
     { label: "For", value: "Anyone who already lives in WhatsApp" },
     { label: "Speaks", value: "Plain language in, three buttons out" },
     { label: "Built with", value: "Django, Postgres, OpenAI, Nuxt" },
     { label: "Status", value: "Closed for now" },
+    { label: "Started by", value: "Jordi Llonch", href: "https://github.com/jordillonx" },
+    { label: "And", value: "Gabi Ferraté", href: "https://github.com/gferrate" },
   ],
   blocks: [
     {

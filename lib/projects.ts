@@ -58,7 +58,6 @@ export const projects: readonly Project[] = [
     link: "/projects/whalfred",
     year: "2024 — 2025",
     tags: ["Django", "WhatsApp", "OpenAI"],
-    status: "new",
   },
   {
     slug: "personal-page",
