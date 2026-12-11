@@ -4,21 +4,45 @@ import { useEffect, useRef } from "react";
 import { onIntroDone } from "@/lib/intro";
 
 /**
- * The head at the top of the page. Not a 3D model: 41 stills cut out of a
- * phone video of the head turning (public/face/00.webp … 40.webp, left profile
- * to right), and the cursor picks which one is drawn, so the head follows it.
- * Scrolling turns it too, which is all a touch screen gets.
+ * The head at the top of the page: a real 3D model, drawn with the forty lines
+ * of WebGL below and no library. It turns toward the cursor, turns away as the
+ * page scrolls, and sways a little when left alone.
  *
- * The server sends the front-facing still; the other frames are fetched only
- * after the intro loader has left, and not at all under prefers-reduced-motion
- * or Save-Data, where the still simply stays.
+ * The model is built from one passport photo (see CLAUDE.md): the face's relief
+ * comes from face landmarks, the rest of the head is the photo's outline
+ * inflated, and the photo, repainted flat like a game texture, is its skin.
+ * public/head/head.bin holds the mesh, public/head/skin.webp the texture
+ * (front on the left half, back of the head on the right).
+ *
+ * Nothing is fetched before the intro loader has left. Under
+ * prefers-reduced-motion the head is drawn once, facing front, and stays still.
  */
-const COUNT = 41;
-const FRONT = 24; // the frame that looks straight ahead
-const W = 600;
-const H = 596;
+const VERT = `
+attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv;
+uniform mat3 uRot; uniform float uAspect;
+varying vec3 vN; varying vec2 vUv; varying float vY;
+void main() {
+  vec3 p = uRot * (aPos - vec3(0.0, 0.0, 0.05));
+  vN = uRot * aNor; vUv = aUv; vY = p.y;
+  float w = 4.2 - p.z;                               // the camera, 4.2 face-widths away
+  gl_Position = vec4(p.x * 3.2 / uAspect, (p.y - 0.1) * 3.2, -p.z * 0.2 * w, w);
+}`;
 
-const src = (i: number) => `/face/${String(i).padStart(2, "0")}.webp`;
+const FRAG = `
+precision mediump float;
+uniform sampler2D uTex; uniform float uFloor;
+varying vec3 vN; varying vec2 vUv; varying float vY;
+void main() {
+  vec3 n = normalize(vN);
+  float d = max(dot(n, normalize(vec3(0.35, 0.45, 0.82))), 0.0);   // key light, up and to the right
+  float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.22;
+  vec3 c = texture2D(uTex, vUv).rgb * (0.55 + 0.6 * d) + vec3(0.9, 0.95, 1.0) * rim;
+  float a = smoothstep(uFloor, uFloor + 0.34, vY);                 // the bust fades out at the bottom
+  gl_FragColor = vec4(c * a, a);
+}`;
+
+const MAX_YAW = 0.62; // radians; past this the flat ears give the trick away
+const MAX_PITCH = 0.22;
 
 export default function Face() {
   const box = useRef<HTMLDivElement>(null);
@@ -27,65 +51,72 @@ export default function Face() {
   useEffect(() => {
     const el = box.current;
     const cv = canvas.current;
-    const ctx = cv?.getContext("2d");
-    if (!el || !cv || !ctx) return;
+    if (!el || !cv) return;
+    const gl = cv.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return;
 
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    const frames: HTMLImageElement[] = [];
+    let cancelled = false;
     let ready = false;
     let visible = true;
     let raf = 0;
-    let cursor = 0; // -1 (far left) … 1 (far right), 0 is straight ahead
-    let lift = 0; // -1 (top) … 1 (bottom)
-    let pos = FRONT; // the frame on screen, fractional while it eases
-    let drawn = -1;
-    let sx = 0;
-    let sy = 0;
+    let count = 0;
+    let cursorX = 0; // -1 … 1, where the cursor is from the head
+    let cursorY = 0;
+    let yaw = 0;
+    let pitch = 0;
+    let uRot: WebGLUniformLocation | null = null;
+    let uAspect: WebGLUniformLocation | null = null;
 
-    const target = () => {
-      // One full turn by the time the head has scrolled out under the top bar.
-      const scrolled = Math.min(1, Math.max(0, window.scrollY / (el.offsetTop + el.offsetHeight * 0.8)));
-      const t = Math.min(1, Math.max(-1, hover ? cursor + scrolled * 0.6 : scrolled));
-      return t < 0 ? FRONT + t * FRONT : FRONT + t * (COUNT - 1 - FRONT);
+    const size = () => {
+      const k = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.round(el.clientWidth * k);
+      const h = Math.round(el.clientHeight * k);
+      if (cv.width !== w || cv.height !== h) {
+        cv.width = w;
+        cv.height = h;
+      }
     };
 
-    const tick = () => {
+    const draw = () => {
+      size();
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.uniform1f(uAspect, cv.width / cv.height);
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
+      gl.uniformMatrix3fv(uRot, false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]); // Rx(pitch) · Ry(yaw)
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+    };
+
+    const tick = (now: number) => {
       raf = 0;
-      const to = target();
-      pos += (to - pos) * 0.16;
-      sx += (cursor * 10 - sx) * 0.12;
-      sy += (lift * 8 - sy) * 0.12;
-      const settled = Math.abs(to - pos) < 0.01 && Math.abs(cursor * 10 - sx) < 0.05 && Math.abs(lift * 8 - sy) < 0.05;
-      if (settled) pos = to;
-      const i = Math.round(pos);
-      if (i !== drawn) {
-        ctx.clearRect(0, 0, W, H);
-        ctx.drawImage(frames[i], 0, 0);
-        drawn = i;
-      }
-      // A few pixels of drift toward the cursor, so the head leans as well as turns.
-      cv.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
-      if (!settled) raf = requestAnimationFrame(tick);
+      if (!ready || !visible) return;
+      // One full turn of the scroll's share by the time the head has left the screen.
+      const scrolled = Math.min(1, Math.max(0, window.scrollY / (el.offsetTop + el.offsetHeight * 0.8)));
+      const t = now / 1000;
+      const toYaw = Math.max(-1, Math.min(1, (hover ? cursorX : 0) + scrolled * 0.7)) * MAX_YAW + Math.sin(t * 0.6) * 0.035;
+      const toPitch = (hover ? cursorY : 0) * MAX_PITCH + Math.sin(t * 0.43 + 1) * 0.02;
+      yaw += (toYaw - yaw) * 0.12;
+      pitch += (toPitch - pitch) * 0.12;
+      draw();
+      raf = requestAnimationFrame(tick); // the idle sway never settles, so this runs while the head is on screen
     };
     const wake = () => {
-      if (ready && visible && !raf) raf = requestAnimationFrame(tick);
+      if (ready && visible && !still && !raf) raf = requestAnimationFrame(tick);
     };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height * 0.45;
-      // The far edge of the window on either side is a full turn, however
-      // much room that side has.
-      const dx = e.clientX - cx;
-      const room = Math.max(r.width, dx < 0 ? cx : window.innerWidth - cx);
-      cursor = Math.min(1, Math.max(-1, dx / (room * 0.85)));
-      lift = Math.min(1, Math.max(-1, (e.clientY - cy) / (window.innerHeight * 0.5)));
-      wake();
+      const mx = r.left + r.width / 2;
+      const my = r.top + r.height * 0.45;
+      // The far edge of the window on either side is a full turn, however much room that side has.
+      const dx = e.clientX - mx;
+      const room = Math.max(r.width, dx < 0 ? mx : window.innerWidth - mx);
+      cursorX = Math.min(1, Math.max(-1, dx / (room * 0.85)));
+      cursorY = Math.min(1, Math.max(-1, (e.clientY - my) / (window.innerHeight * 0.6)));
     };
 
     const io = new IntersectionObserver(([entry]) => {
@@ -93,28 +124,93 @@ export default function Face() {
       wake();
     });
     io.observe(el);
+    const onResize = () => {
+      if (ready && still) draw();
+    };
 
-    let cancelled = false;
-    const stopWaiting = onIntroDone(() => {
-      Promise.all(
-        Array.from({ length: COUNT }, (_, i) => {
-          const img = new Image();
-          img.src = src(i);
-          frames[i] = img;
-          return img.decode();
+    const load = async () => {
+      const [buf, img] = await Promise.all([
+        fetch("/head/head.bin").then((r) => r.arrayBuffer()),
+        new Promise<HTMLImageElement>((ok, no) => {
+          const i = new Image();
+          i.onload = () => ok(i);
+          i.onerror = no;
+          i.src = "/head/skin.webp";
         }),
-      )
-        .then(() => {
-          if (cancelled) return;
-          ready = true;
-          ctx.drawImage(frames[FRONT], 0, 0);
-          drawn = FRONT;
-          el.dataset.live = "";
-          if (hover) window.addEventListener("pointermove", onMove, { passive: true });
-          window.addEventListener("scroll", wake, { passive: true });
-          wake();
-        })
-        .catch(() => {}); // a frame failed: the still stays
+      ]);
+      if (cancelled) return;
+
+      // head.bin: vertex count, index count, scale; then int16 xyz, uint16 uv, int8 normal (+1 pad), uint16 indices.
+      const dv = new DataView(buf);
+      const nv = dv.getUint32(0, true);
+      count = dv.getUint32(4, true);
+      const scale = dv.getFloat32(8, true);
+      const p16 = new Int16Array(buf, 12, nv * 3);
+      const uv16 = new Uint16Array(buf, 12 + nv * 6, nv * 2);
+      const n8 = new Int8Array(buf, 12 + nv * 10, nv * 4);
+      const idx = new Uint16Array(buf, 12 + nv * 14, count);
+      const pos = new Float32Array(nv * 3);
+      const uv = new Float32Array(nv * 2);
+      const nor = new Float32Array(nv * 3);
+      let floor = Infinity;
+      for (let i = 0; i < nv; i++) {
+        for (let k = 0; k < 3; k++) {
+          pos[i * 3 + k] = (p16[i * 3 + k] / 32767) * scale;
+          nor[i * 3 + k] = n8[i * 4 + k] / 127;
+        }
+        uv[i * 2] = uv16[i * 2] / 65535;
+        uv[i * 2 + 1] = uv16[i * 2 + 1] / 65535;
+        floor = Math.min(floor, pos[i * 3 + 1]);
+      }
+
+      const shader = (type: number, src: string) => {
+        const s = gl.createShader(type)!;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+      const prog = gl.createProgram()!;
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      const attr = (name: string, data: Float32Array, n: number) => {
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+        const at = gl.getAttribLocation(prog, name);
+        gl.enableVertexAttribArray(at);
+        gl.vertexAttribPointer(at, n, gl.FLOAT, false, 0, 0);
+      };
+      attr("aPos", pos, 3);
+      attr("aNor", nor, 3);
+      attr("aUv", uv, 2);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(gl.getUniformLocation(prog, "uFloor"), floor);
+      uRot = gl.getUniformLocation(prog, "uRot");
+      uAspect = gl.getUniformLocation(prog, "uAspect");
+
+      ready = true;
+      draw();
+      el.dataset.live = "";
+      if (hover && !still) window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("resize", onResize);
+      wake();
+    };
+
+    const stopWaiting = onIntroDone(() => {
+      load().catch(() => {}); // no model, no head: the facts below still stand
     });
 
     return () => {
@@ -123,15 +219,13 @@ export default function Face() {
       io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
-    <div ref={box} className="face" style={{ aspectRatio: `${W} / ${H}` }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src(FRONT)} width={W} height={H} alt="Frank Llonch" draggable={false} />
-      <canvas ref={canvas} width={W} height={H} aria-hidden="true" />
+    <div ref={box} className="face" role="img" aria-label="A 3D model of Frank's head that turns toward the cursor">
+      <canvas ref={canvas} />
     </div>
   );
 }

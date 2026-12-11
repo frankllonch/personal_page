@@ -17,7 +17,7 @@ No test suite is configured.
 
 **Framework:** Next.js 16 App Router + React 19 + TypeScript
 **Styling:** Tailwind CSS 4, with a small set of plain classes in `app/globals.css` (`.label`, `.boxes`/`.box`, `.rule`, `.soft`)
-**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`), the intro car animation (`components/loader.tsx`) and the head at the top that follows the cursor (`components/face.tsx`). No shader, no framer-motion, no 3D tilt — the previous design is kept on the `v1-shader-design` branch/tag. The one exception, on purpose, is section 04 (see "Useless stuff" below): its two windows move and are in colour.
+**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`), the intro car animation (`components/loader.tsx`) and the 3D head at the top that follows the cursor (`components/face.tsx`). No shader background, no framer-motion, no 3D tilt on boxes — the previous design is kept on the `v1-shader-design` branch/tag. The one exception, on purpose, is section 04 (see "Useless stuff" below): its two windows move and are in colour.
 
 ### Content
 
@@ -53,7 +53,7 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 ### Components
 
 - `app/page.tsx` — the single page: the head and the facts, Projects, Experience, Education, Contact
-- `components/face.tsx` — the head in place of the old statement (`site.statement` is no longer shown). Not 3D: 41 cut-out stills of a head turn in `public/face/` (600×596 WebP, about 1 MB together, frame 24 faces front), drawn on a canvas; the cursor picks the frame, scroll turns it too (all that touch gets). Frames load after the intro; reduced motion and Save-Data keep the front still
+- `components/face.tsx` — the head in place of the old statement (`site.statement` is no longer shown): a real 3D model drawn with hand-written WebGL, no library. It turns toward the cursor (yaw and a little pitch), turns as the page scrolls (all that touch gets) and sways when idle; drawn once and still under reduced motion. `public/head/head.bin` is the mesh (about 15,000 vertices, 390 KB), `public/head/skin.webp` its texture (front on the left half, back on the right). Both come from one passport photo via `scripts/build-head.py`; only the front is real, so the turn is capped at about 35°, where the flat ears start to show
 - `components/section.tsx` — numbered section header on a hairline
 - `components/project-box.tsx`, `components/entry-box.tsx` — boxes in the hairline grid; hover inverts them
 - `components/top-bar.tsx` — fixed, no strip behind it, drawn in `mix-blend-mode: difference` so it inverts over whatever scrolls under it
