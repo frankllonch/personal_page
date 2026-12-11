@@ -29,12 +29,6 @@ export const tariffToErp: ProjectDetail = {
       ],
     },
     {
-      type: "custom",
-      component: "agent-shift",
-      title: "Why the agent writes recipes, not prices",
-      note: "The decision the whole project turns on. Switch between the two versions.",
-    },
-    {
       type: "pipeline",
       title: "The pipeline",
       note: "A simulated run. Tap a stage to see what it does.",
@@ -48,8 +42,7 @@ export const tariffToErp: ProjectDetail = {
           line: "Any format in",
           points: [
             "Each supplier has a reading profile: where the table is, which column is the price.",
-            "A new format? An agent writes a recipe for it: a short reader that points at the cell where each price is printed.",
-            "The recipe runs locked away, and the tool reads every price from the cell itself. A recipe can never write a price.",
+            "A new format? An agent writes a recipe: a short reader that points at the cell where each price is printed. The tool reads the price from that cell itself.",
           ],
         },
         {
@@ -138,6 +131,13 @@ export const tariffToErp: ProjectDetail = {
         { label: "Agent does", leaves: ["Writes a recipe per layout", "Tests and fixes it alone", "Adapts it next year", "Never a price"] },
         { label: "Writes", leaves: ["Purchase price", "Discount", "Retail price", "Start and end dates"] },
       ],
+    },
+    {
+      type: "custom",
+      component: "agent-shift",
+      title: "Key decision: agentism vs determinism",
+      note: "Six agents voting on prices, or one agent writing recipes.",
+      collapsible: true,
     },
   ],
   ask: "Does someone in your company retype price lists, invoices or PDFs by hand? That is the kind of problem I like.",

@@ -1777,3 +1777,18 @@ li:last-child > .layers-item {
     animation: none;
   }
 }
+
+/* ── Foldable section ─────────────────────────────────────────────────── */
+
+.section-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.section-fold-sign::before {
+  content: "Open +";
+  white-space: nowrap;
+}
+
+.section-fold[open] .section-fold-sign::before {
+  content: "Close −";
+}

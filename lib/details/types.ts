@@ -9,6 +9,8 @@ interface BlockBase {
   title: string;
   /** One sentence under the heading. Optional, and short. */
   note?: string;
+  /** Shut behind its heading until clicked. */
+  collapsible?: boolean;
 }
 
 /** Big numbers in a row of boxes. */

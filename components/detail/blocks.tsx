@@ -61,7 +61,7 @@ export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
     }
     number += 1;
     return (
-      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note}>
+      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note} collapsible={block.collapsible}>
         {body(block)}
       </Section>
     );
