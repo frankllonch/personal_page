@@ -170,8 +170,33 @@ export default function Face() {
     const onOut = (e: PointerEvent) => {
       if (!e.relatedTarget) show(false);
     };
+    // Inside an iframe (the shader in section 04) the page hears nothing, so listen in there
+    // too: it is our own page, same origin. If it ever is not, the arrow simply comes back.
+    const wired = new WeakSet<Document>();
     const onOver = (e: PointerEvent) => {
-      if (e.target instanceof HTMLIFrameElement) show(false);
+      const f = e.target;
+      if (!(f instanceof HTMLIFrameElement)) return;
+      try {
+        const w = f.contentWindow!;
+        const d = w.document;
+        if (wired.has(d)) return;
+        wired.add(d);
+        const style = d.createElement("style");
+        style.textContent = "*{cursor:none!important}";
+        d.head.appendChild(style);
+        const at = (ev: PointerEvent) => {
+          const r = f.getBoundingClientRect();
+          return { clientX: r.left + ev.clientX, clientY: r.top + ev.clientY, pointerType: ev.pointerType, type: ev.type };
+        };
+        w.addEventListener("pointermove", (ev) => onMove(at(ev) as PointerEvent), { passive: true });
+        for (const type of ["pointerdown", "pointerup", "pointercancel"] as const)
+          w.addEventListener(type, (ev) => onPress(at(ev) as PointerEvent), { passive: true });
+        d.addEventListener("pointerout", (ev) => {
+          if (!ev.relatedTarget) show(false);
+        });
+      } catch {
+        show(false);
+      }
     };
 
     const load = async () => {
