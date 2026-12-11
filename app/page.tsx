@@ -3,11 +3,12 @@ import ProjectBox from "@/components/project-box";
 import EntryBox from "@/components/entry-box";
 import UselessStuff from "@/components/useless/useless-stuff";
 import ScrambledText from "@/components/wierdtext";
+import Face from "@/components/face";
 import { projects } from "@/lib/projects";
 import { site, works, education } from "@/lib/data";
 
 /**
- * One page, top to bottom: a statement, the projects, where I have worked,
+ * One page, top to bottom: my head (it follows the cursor), the projects, where I have worked,
  * where I have studied, how to reach me. Everything on it is text in a
  * hairline grid; the only motion is the scramble on hover.
  */
@@ -16,13 +17,10 @@ export default function Home() {
 
   return (
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
-      {/* STATEMENT */}
+      {/* FACE AND FACTS */}
       <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
-        <h1 className="font-bold tracking-tight leading-[1.04] text-[clamp(1.55rem,3.6vw,3.3rem)] max-w-[33ch]">
-          <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
-            {site.statement}
-          </ScrambledText>
-        </h1>
+        <h1 className="sr-only">{site.name}</h1>
+        <Face />
         <dl className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
           {site.facts.map((f) => (
             <div key={f.label} className="rule pt-2">
