@@ -8,53 +8,48 @@ import { projects } from "@/lib/projects";
 import { site, works, education } from "@/lib/data";
 
 /**
- * One page, top to bottom: my head (it follows the cursor), the projects, where I have worked,
+ * One page, top to bottom: a statement, the projects, where I have worked,
  * where I have studied, how to reach me. Everything on it is text in a
- * hairline grid; the only motion is the scramble on hover.
+ * hairline grid; the only motion is the scramble on hover, and the cursor,
+ * which is my head (components/face.tsx).
  */
 export default function Home() {
   const year = new Date().getFullYear();
 
   return (
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
-      {/* FACE AND FACTS */}
-      <section className="pt-2 sm:pt-4 pb-10 sm:pb-14">
-        {/* Wide screens: head, statement, facts in three columns, the facts taking whatever width is left so no gap opens. Narrower: head and statement, facts underneath. */}
-        <div className="grid items-center xl:items-start gap-x-10 xl:gap-x-12 gap-y-6 md:grid-cols-[auto_1fr] xl:grid-cols-[auto_auto_minmax(17rem,1fr)]">
-          <Face />
-          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,2.7vw,3.1rem)] xl:text-[clamp(1.4rem,2.5vw,3.1rem)] max-w-[24ch] xl:pl-2 xl:pt-3">
-            <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
-              {site.statement}
-            </ScrambledText>
-          </h1>
-          <div className="md:col-span-2 xl:col-span-1">
-            <dl className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-x-6 gap-y-5">
-              {site.facts.map((f) => (
-                <div key={f.label} className="rule pt-2">
-                  <dt className="label soft">{f.label}</dt>
-                  <dd className="mt-1 text-[15px] xl:text-[14px] leading-snug">{f.value}</dd>
-                </div>
+      {/* STATEMENT */}
+      <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
+        <h1 className="font-bold tracking-tight leading-[1.04] text-[clamp(1.55rem,3.6vw,3.3rem)] max-w-[33ch]">
+          <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
+            {site.statement}
+          </ScrambledText>
+        </h1>
+        <dl className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+          {site.facts.map((f) => (
+            <div key={f.label} className="rule pt-2">
+              <dt className="label soft">{f.label}</dt>
+              <dd className="mt-1 text-[15px] leading-snug">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+          <div className="rule pt-2 col-span-2 lg:col-span-3">
+            <dt className="label soft">Skills</dt>
+            <dd className="mt-1 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-snug">
+              {site.skills.map((g) => (
+                <p key={g.label}>
+                  <span className="soft">{g.label}: </span>
+                  {g.items.join(" · ")}
+                </p>
               ))}
-            </dl>
-            <dl className="mt-5 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-1 gap-x-6 gap-y-5">
-              <div className="rule pt-2 col-span-2 lg:col-span-3 xl:col-span-1">
-                <dt className="label soft">Skills</dt>
-                <dd className="mt-1 grid sm:grid-cols-2 xl:grid-cols-1 gap-x-6 gap-y-2 text-[15px] xl:text-[14px] leading-snug">
-                  {site.skills.map((g) => (
-                    <p key={g.label}>
-                      <span className="soft">{g.label}: </span>
-                      {g.items.join(" · ")}
-                    </p>
-                  ))}
-                </dd>
-              </div>
-              <div className="rule pt-2 col-span-2 lg:col-span-1">
-                <dt className="label soft">Languages</dt>
-                <dd className="mt-1 text-[15px] xl:text-[14px] leading-snug">{site.languages.join(" · ")}</dd>
-              </div>
-            </dl>
+            </dd>
           </div>
-        </div>
+          <div className="rule pt-2 col-span-2 lg:col-span-1">
+            <dt className="label soft">Languages</dt>
+            <dd className="mt-1 text-[15px] leading-snug">{site.languages.join(" · ")}</dd>
+          </div>
+        </dl>
       </section>
 
       {/* PROJECTS */}
@@ -122,6 +117,7 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      <Face />
     </main>
   );
 }

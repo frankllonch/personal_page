@@ -6,9 +6,9 @@
 export const site = {
   name: "Frank Llonch",
   signature: "frank",
-  /** The statement beside the head at the top: who, where, what — kept short. */
+  /** The big statement at the top: who, where, what — in three sentences. */
   statement:
-    "I am Frank, a maths graduate in Barcelona. I build AI tools that turn months of repetitive work at small businesses into a few clicks, and portfolio sites for artists. Take a look, and write to me if it interests you!",
+    "I am Frank, a maths graduate based in Barcelona. I specialize in making AI tools that are reliable, useful and tailored to small and medium businesses, turning repetitive, months-long work into just a few clicks. I am also entering the world of portfolio making for artists and creatives, as a way to explore my creative side through my technical know-how. Take a look and please contact me if you feel my work could interest you!",
   /** Short facts under the statement. */
   facts: [
     { label: "Based", value: "Barcelona" },

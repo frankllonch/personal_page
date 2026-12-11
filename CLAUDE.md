@@ -17,7 +17,7 @@ No test suite is configured.
 
 **Framework:** Next.js 16 App Router + React 19 + TypeScript
 **Styling:** Tailwind CSS 4, with a small set of plain classes in `app/globals.css` (`.label`, `.boxes`/`.box`, `.rule`, `.soft`)
-**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`), the intro car animation (`components/loader.tsx`) and the 3D head at the top that follows the cursor (`components/face.tsx`). No shader background, no framer-motion, no 3D tilt on boxes — the previous design is kept on the `v1-shader-design` branch/tag. The one exception, on purpose, is section 04 (see "Useless stuff" below): its two windows move and are in colour.
+**Motion:** only the GSAP text scramble on hover (`components/wierdtext.tsx`), the intro car animation (`components/loader.tsx`) and the cursor, which is a small 3D head (`components/face.tsx`). No shader background, no framer-motion, no 3D tilt on boxes — the previous design is kept on the `v1-shader-design` branch/tag. The one exception, on purpose, is section 04 (see "Useless stuff" below): its two windows move and are in colour.
 
 ### Content
 
@@ -52,8 +52,8 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 
 ### Components
 
-- `app/page.tsx` — the single page: the head, the statement and the facts and skills side by side in three columns (from 1280px; below that the facts go under the head and statement), Projects, Experience, Education, Contact
-- `components/face.tsx` — the head at the top left, with `site.statement` to its right (under it on a phone): a real 3D model drawn with hand-written WebGL, no library. It turns toward the cursor (yaw up to about 65°, a little pitch), turns as the page scrolls (all that touch gets) and sways when idle; drawn once and still under reduced motion. `public/head/head.bin` is the mesh (about 17,000 vertices, 420 KB), `public/head/skin.webp` its texture (four panels: front, back, left, right). Both come from `scripts/build-head.py`: a front photo is the main reference (outline, face relief from landmarks, skin of everything facing front), a phone video of the head turning gives the side profile's depth and the skin of the sides. The back of the head is a guess, which is why the turn stops short of it
+- `app/page.tsx` — the single page: Statement and facts, Projects, Experience, Education, Contact; it also mounts the head cursor
+- `components/face.tsx` — the cursor on the home page: a small 3D model of the head, drawn with hand-written WebGL, no library, pinned to the pointer in place of the arrow (`html.head-cursor` hides the arrow while it shows). It looks the way the pointer is moving (yaw up to about 65°, some pitch) and faces front again at rest. Not loaded on touch screens or under reduced motion; hidden over the shader iframe, where the page gets no pointer events. `public/head/head.bin` is the mesh (about 17,000 vertices, 420 KB), `public/head/skin.webp` its texture (four panels: front, back, left, right). Both come from `scripts/build-head.py`: a front photo is the main reference (outline, face relief from landmarks, skin of everything facing front), a phone video of the head turning gives the side profile's depth and the skin of the sides. The back of the head is a guess, which is why the turn stops short of it
 - `components/section.tsx` — numbered section header on a hairline
 - `components/project-box.tsx`, `components/entry-box.tsx` — boxes in the hairline grid; hover inverts them
 - `components/top-bar.tsx` — fixed, no strip behind it, drawn in `mix-blend-mode: difference` so it inverts over whatever scrolls under it

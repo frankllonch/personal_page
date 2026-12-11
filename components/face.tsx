@@ -4,9 +4,10 @@ import { useEffect, useRef } from "react";
 import { onIntroDone } from "@/lib/intro";
 
 /**
- * The head at the top of the page: a real 3D model, drawn with the forty lines
- * of WebGL below and no library. It turns toward the cursor, turns away as the
- * page scrolls, and sways a little when left alone.
+ * The cursor: my head, a real 3D model drawn with the forty lines of WebGL
+ * below and no library. It rides on the pointer in place of the arrow and
+ * looks the way it is going: it turns left, right, up or down with the
+ * movement, and comes back to face you when the pointer rests.
  *
  * The model is built by scripts/build-head.py (see CLAUDE.md): a stack of rings
  * as wide as a front photo's outline and as deep as the side profile in a video
@@ -15,8 +16,8 @@ import { onIntroDone } from "@/lib/intro";
  * the sides, repainted flat like a game texture. public/head/head.bin holds the
  * mesh, public/head/skin.webp the texture (four panels: front, back, left, right).
  *
- * Nothing is fetched before the intro loader has left. Under
- * prefers-reduced-motion the head is drawn once, facing front, and stays still.
+ * Nothing is fetched before the intro loader has left, and nothing at all on a
+ * touch screen or under prefers-reduced-motion: there the arrow stays an arrow.
  */
 const VERT = `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv;
@@ -44,7 +45,8 @@ void main() {
 }`;
 
 const MAX_YAW = 1.15; // radians; the sides are real, the back of the head is a guess and stays out of sight
-const MAX_PITCH = 0.22;
+const MAX_PITCH = 0.45;
+const FULL = 22; // pixels a frame that count as a full turn
 
 export default function Face() {
   const box = useRef<HTMLDivElement>(null);
@@ -59,13 +61,16 @@ export default function Face() {
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (still || !hover) return;
+    const root = document.documentElement;
     let cancelled = false;
     let ready = false;
-    let visible = true;
+    let shown = false;
     let raf = 0;
     let count = 0;
-    let cursorX = 0; // -1 … 1, where the cursor is from the head
-    let cursorY = 0;
+    let x = 0, y = 0; // where the pointer is
+    let lastX = 0, lastY = 0; // where it was a frame ago
+    let vx = 0, vy = 0; // its speed, smoothed
     let yaw = 0;
     let pitch = 0;
     let uRot: WebGLUniformLocation | null = null;
@@ -92,42 +97,53 @@ export default function Face() {
       gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
     };
 
+    // The pointer sits on the nose.
+    const place = () => {
+      el.style.transform = `translate3d(${x - el.offsetWidth / 2}px, ${y - el.offsetHeight * 0.47}px, 0)`;
+    };
+
     const tick = (now: number) => {
       raf = 0;
-      if (!ready || !visible) return;
-      // One full turn of the scroll's share by the time the head has left the screen.
-      const scrolled = Math.min(1, Math.max(0, window.scrollY / (el.offsetTop + el.offsetHeight * 0.8)));
+      if (!ready || !shown) return;
+      vx += (x - lastX - vx) * 0.25;
+      vy += (y - lastY - vy) * 0.25;
+      lastX = x;
+      lastY = y;
       const t = now / 1000;
-      const toYaw = Math.max(-1, Math.min(1, (hover ? cursorX : 0) + scrolled * 0.7)) * MAX_YAW + Math.sin(t * 0.6) * 0.035;
-      const toPitch = (hover ? cursorY : 0) * MAX_PITCH + Math.sin(t * 0.43 + 1) * 0.02;
-      yaw += (toYaw - yaw) * 0.12;
-      pitch += (toPitch - pitch) * 0.12;
+      const toYaw = Math.max(-1, Math.min(1, vx / FULL)) * MAX_YAW + Math.sin(t * 0.6) * 0.035;
+      const toPitch = Math.max(-1, Math.min(1, vy / FULL)) * MAX_PITCH + Math.sin(t * 0.43 + 1) * 0.02;
+      // Quick to turn, slow to come back, so a short flick still reads as a look.
+      yaw += (toYaw - yaw) * (Math.abs(toYaw) > Math.abs(yaw) ? 0.3 : 0.06);
+      pitch += (toPitch - pitch) * (Math.abs(toPitch) > Math.abs(pitch) ? 0.3 : 0.06);
       draw();
-      raf = requestAnimationFrame(tick); // the idle sway never settles, so this runs while the head is on screen
+      raf = requestAnimationFrame(tick);
     };
-    const wake = () => {
-      if (ready && visible && !still && !raf) raf = requestAnimationFrame(tick);
+
+    const show = (on: boolean) => {
+      if (on === shown) return;
+      shown = on;
+      root.classList.toggle("head-cursor", on);
+      if (on) {
+        el.dataset.live = "";
+        lastX = x;
+        lastY = y;
+        if (!raf) raf = requestAnimationFrame(tick);
+      } else delete el.dataset.live;
     };
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      const r = el.getBoundingClientRect();
-      const mx = r.left + r.width / 2;
-      const my = r.top + r.height * 0.45;
-      // The far edge of the window on either side is a full turn, however much room that side has.
-      const dx = e.clientX - mx;
-      const room = Math.max(r.width, dx < 0 ? mx : window.innerWidth - mx);
-      cursorX = Math.min(1, Math.max(-1, dx / (room * 0.85)));
-      cursorY = Math.min(1, Math.max(-1, (e.clientY - my) / (window.innerHeight * 0.6)));
+      x = e.clientX;
+      y = e.clientY;
+      place();
+      if (ready) show(true);
     };
-
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      wake();
-    });
-    io.observe(el);
-    const onResize = () => {
-      if (ready && still) draw();
+    // Leaving the window, or entering an iframe (the shader in section 04), where the page no longer hears the pointer.
+    const onOut = (e: PointerEvent) => {
+      if (!e.relatedTarget) show(false);
+    };
+    const onOver = (e: PointerEvent) => {
+      if (e.target instanceof HTMLIFrameElement) show(false);
     };
 
     const load = async () => {
@@ -205,11 +221,11 @@ export default function Face() {
 
       ready = true;
       draw();
-      el.dataset.live = "";
-      if (hover && !still) window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("resize", onResize);
-      wake();
     };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerout", onOut);
+    document.addEventListener("pointerover", onOver);
 
     const stopWaiting = onIntroDone(() => {
       load().catch(() => {}); // no model, no head: the facts below still stand
@@ -218,15 +234,16 @@ export default function Face() {
     return () => {
       cancelled = true;
       stopWaiting();
-      io.disconnect();
       cancelAnimationFrame(raf);
+      root.classList.remove("head-cursor");
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("resize", onResize);
+      document.removeEventListener("pointerout", onOut);
+      document.removeEventListener("pointerover", onOver);
     };
   }, []);
 
   return (
-    <div ref={box} className="face" role="img" aria-label="A 3D model of Frank's head that turns toward the cursor">
+    <div ref={box} className="face" aria-hidden="true">
       <canvas ref={canvas} />
     </div>
   );
