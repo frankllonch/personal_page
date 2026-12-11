@@ -19,8 +19,14 @@ export default function Home() {
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
       {/* FACE AND FACTS */}
       <section className="pt-2 sm:pt-4 pb-14 sm:pb-20">
-        <h1 className="sr-only">{site.name}</h1>
-        <Face />
+        <div className="flex flex-col md:flex-row md:items-center gap-x-10 lg:gap-x-16 gap-y-4">
+          <Face />
+          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,3vw,2.75rem)] max-w-[24ch]">
+            <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
+              {site.statement}
+            </ScrambledText>
+          </h1>
+        </div>
         <dl className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
           {site.facts.map((f) => (
             <div key={f.label} className="rule pt-2">
