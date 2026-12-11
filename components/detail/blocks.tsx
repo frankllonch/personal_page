@@ -8,6 +8,8 @@ import TariffFlow from "@/components/detail/tariff-flow";
 import TariffDemo from "@/components/detail/tariff-demo";
 import LeverExplorer, { ReefGap } from "@/components/detail/lever-explorer";
 import EffectsGrid from "@/components/detail/effects";
+import WhalfredMap from "@/components/detail/whalfred-map";
+import WhalfredChat from "@/components/detail/whalfred-chat";
 import type { Block, CustomBlock } from "@/lib/details/types";
 
 /** Components written for a single project, by the name its data uses. */
@@ -18,6 +20,8 @@ const CUSTOM: Record<CustomBlock["component"], ComponentType> = {
   "lever-explorer": LeverExplorer,
   "reef-gap": ReefGap,
   "effects-grid": EffectsGrid,
+  "whalfred-map": WhalfredMap,
+  "whalfred-chat": WhalfredChat,
 };
 
 function body(block: Exclude<Block, { type: "stats" }>) {
