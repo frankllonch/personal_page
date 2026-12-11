@@ -7,7 +7,8 @@ import { onIntroDone } from "@/lib/intro";
  * The cursor: my head, a real 3D model drawn with the forty lines of WebGL
  * below and no library. It rides on the pointer in place of the arrow and
  * looks the way it is going: it turns left, right, up or down with the
- * movement, and comes back to face you when the pointer rests. Once it is
+ * movement, and comes back to face you when the pointer rests. A click drops its jaw, cut
+ * square like a puppet's, for as long as the button is held. Once it is
  * still nothing is drawn until the pointer moves again.
  *
  * The model is built by scripts/build-head.py (see CLAUDE.md): a stack of rings
@@ -22,10 +23,13 @@ import { onIntroDone } from "@/lib/intro";
  */
 const VERT = `
 attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUv;
-uniform mat3 uRot; uniform float uAspect;
-varying vec3 vN; varying vec2 vUv; varying float vY;
+uniform mat3 uRot; uniform float uAspect; uniform mediump float uOpen; // mediump: the fragment shader reads it too
+varying vec3 vN; varying vec2 vUv; varying float vY; varying float vJaw;
 void main() {
-  vec3 p = uRot * (aPos - vec3(0.0, 0.0, 0.05));
+  // The jaw, cut like a puppet's: a block from the line of the lips down to the chin, as wide as the mouth.
+  vJaw = step(aPos.y, -0.265) * step(-0.9, aPos.y) * step(abs(aPos.x), 0.2) * step(0.42, aPos.z);
+  vec3 q = aPos - vec3(0.0, uOpen * 0.15 * vJaw, 0.05);
+  vec3 p = uRot * q;
   vN = uRot * aNor; vUv = aUv; vY = p.y;
   float w = 7.0 - p.z;                               // the camera, seven face-widths away: a long lens, kind to noses
   gl_Position = vec4(p.x * 5.3 / uAspect, (p.y - 0.1) * 5.3, -p.z * 0.2 * w, w);
@@ -33,14 +37,17 @@ void main() {
 
 const FRAG = `
 precision mediump float;
-uniform sampler2D uTex; uniform float uFloor;
-varying vec3 vN; varying vec2 vUv; varying float vY;
+uniform sampler2D uTex; uniform float uFloor; uniform float uOpen;
+varying vec3 vN; varying vec2 vUv; varying float vY; varying float vJaw;
 void main() {
   vec3 n = normalize(vN);
   float d = max(dot(n, normalize(vec3(0.35, 0.45, 0.82))), 0.0);   // key light, up and to the right
   float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.22;
   float fill = max(-n.y, 0.0) * 0.4;                               // light from below, so the ledge under the jaw is not a black line
   vec3 c = texture2D(uTex, vUv).rgb * (0.55 + 0.6 * d + fill) + vec3(0.9, 0.95, 1.0) * rim;
+  // The skin stretched between the jaw and the rest is the inside of the mouth: paint it dark.
+  float gap = step(0.03, vJaw) * step(vJaw, 0.97) * step(0.02, uOpen);
+  c = mix(c, vec3(0.09, 0.01, 0.02), gap);
   float a = smoothstep(uFloor, uFloor + 0.34, vY);                 // the bust fades out at the bottom
   gl_FragColor = vec4(c * a, a);
 }`;
@@ -76,6 +83,9 @@ export default function Face() {
     let pitch = 0;
     let uRot: WebGLUniformLocation | null = null;
     let uAspect: WebGLUniformLocation | null = null;
+    let uOpen: WebGLUniformLocation | null = null;
+    let open = 0; // how far the jaw has dropped, 0 … 1
+    let pressed = false;
 
     const size = () => {
       const k = Math.min(window.devicePixelRatio || 1, 2);
@@ -91,6 +101,7 @@ export default function Face() {
       size();
       gl.viewport(0, 0, cv.width, cv.height);
       gl.uniform1f(uAspect, cv.width / cv.height);
+      gl.uniform1f(uOpen, open);
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cx = Math.cos(pitch), sx = Math.sin(pitch);
       gl.uniformMatrix3fv(uRot, false, [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]); // Rx(pitch) · Ry(yaw)
       gl.clearColor(0, 0, 0, 0);
@@ -115,9 +126,11 @@ export default function Face() {
       // Quick to turn, slow to come back, so a short flick still reads as a look.
       yaw += (toYaw - yaw) * (Math.abs(toYaw) > Math.abs(yaw) ? 0.3 : 0.06);
       pitch += (toPitch - pitch) * (Math.abs(toPitch) > Math.abs(pitch) ? 0.3 : 0.06);
+      open += ((pressed ? 1 : 0) - open) * 0.4;
+      if (!pressed && open < 0.01) open = 0;
       draw();
       // At rest and facing front there is nothing left to draw: stop until the pointer moves again.
-      if (Math.abs(vx) + Math.abs(vy) < 0.02 && Math.abs(yaw) + Math.abs(pitch) < 0.002) {
+      if (!pressed && open === 0 && Math.abs(vx) + Math.abs(vy) < 0.02 && Math.abs(yaw) + Math.abs(pitch) < 0.002) {
         yaw = pitch = vx = vy = 0;
         draw();
         return;
@@ -146,6 +159,12 @@ export default function Face() {
         show(true);
         if (!raf) raf = requestAnimationFrame(tick);
       }
+    };
+    // A click opens the mouth for as long as the button is down.
+    const onPress = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      pressed = e.type === "pointerdown";
+      if (ready && shown && !raf) raf = requestAnimationFrame(tick);
     };
     // Leaving the window, or entering an iframe (the shader in section 04), where the page no longer hears the pointer.
     const onOut = (e: PointerEvent) => {
@@ -227,12 +246,16 @@ export default function Face() {
       gl.uniform1f(gl.getUniformLocation(prog, "uFloor"), floor);
       uRot = gl.getUniformLocation(prog, "uRot");
       uAspect = gl.getUniformLocation(prog, "uAspect");
+      uOpen = gl.getUniformLocation(prog, "uOpen");
 
       ready = true;
       draw();
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerdown", onPress, { passive: true });
+    window.addEventListener("pointerup", onPress, { passive: true });
+    window.addEventListener("pointercancel", onPress, { passive: true });
     document.addEventListener("pointerout", onOut);
     document.addEventListener("pointerover", onOver);
 
@@ -246,6 +269,9 @@ export default function Face() {
       cancelAnimationFrame(raf);
       root.classList.remove("head-cursor");
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onPress);
+      window.removeEventListener("pointerup", onPress);
+      window.removeEventListener("pointercancel", onPress);
       document.removeEventListener("pointerout", onOut);
       document.removeEventListener("pointerover", onOver);
     };
