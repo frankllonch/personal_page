@@ -43,29 +43,21 @@ export default async function ProjectPage({ params }: { params: Params }) {
 
   return (
     <main className="px-4 sm:px-6 lg:px-8 pt-12" style={{ "--accent-base": detail.accent } as React.CSSProperties}>
-      <section className={detail.compact ? "pt-10 sm:pt-16 pb-10 sm:pb-14" : "pt-10 sm:pt-16 pb-14 sm:pb-20"}>
+      <section className="pt-10 sm:pt-16 pb-10 sm:pb-14">
         <div className="flex items-baseline justify-between gap-6 label soft">
           <Link href="/#projects">← Projects</Link>
           <span className="text-right">{detail.kicker}</span>
         </div>
-        {detail.compact ? (
-          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] gap-x-12 gap-y-10 items-end">
-            <div>
-              {title}
-              {pitch}
-            </div>
-            <Facts facts={detail.facts} className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-5" />
-          </div>
-        ) : (
-          <>
-            <div className="mt-6">{title}</div>
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] gap-x-12 gap-y-10 items-end">
+          <div>
+            {title}
             {pitch}
-            <Facts facts={detail.facts} className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6" />
-          </>
-        )}
+          </div>
+          <Facts facts={detail.facts} className="grid grid-cols-2 lg:grid-cols-1 gap-x-6 gap-y-5" />
+        </div>
       </section>
 
-      <Blocks blocks={detail.blocks} foldAll={detail.compact} />
+      <Blocks blocks={detail.blocks} />
 
       <footer className="rule pt-3 pb-16 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div className="md:col-span-2">
@@ -91,7 +83,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   );
 }
 
-/** The small labelled facts under (or beside) the pitch. */
+/** The small labelled facts beside the title and pitch (under them on narrow screens). */
 function Facts({ facts, className }: { facts: ProjectDetail["facts"]; className: string }) {
   return (
     <dl className={className}>

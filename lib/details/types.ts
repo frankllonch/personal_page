@@ -9,8 +9,6 @@ interface BlockBase {
   title: string;
   /** One sentence under the heading. Optional, and short. */
   note?: string;
-  /** Shut behind its heading until clicked. */
-  collapsible?: boolean;
 }
 
 /** Big numbers in a row of boxes. */
@@ -81,8 +79,6 @@ export interface ProjectDetail {
   /** `href` turns the value into a link out. */
   facts: readonly { label: string; value: string; href?: string }[];
   blocks: readonly Block[];
-  /** Facts beside the title and pitch, and every section folded shut: the page opens as a list of its sections. */
-  compact?: boolean;
   /** The closing line above the email. */
   ask: string;
 }
