@@ -19,10 +19,10 @@ export default function Home() {
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
       {/* FACE AND FACTS */}
       <section className="pt-2 sm:pt-4 pb-10 sm:pb-14">
-        {/* Wide screens: head, statement, facts in three columns. Narrower: head and statement, facts underneath. */}
-        <div className="grid items-center gap-x-10 xl:gap-x-12 gap-y-6 md:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr_minmax(17rem,22rem)]">
+        {/* Wide screens: head, statement, facts in three columns, the facts taking whatever width is left so no gap opens. Narrower: head and statement, facts underneath. */}
+        <div className="grid items-center xl:items-start gap-x-10 xl:gap-x-12 gap-y-6 md:grid-cols-[auto_1fr] xl:grid-cols-[auto_auto_minmax(17rem,1fr)]">
           <Face />
-          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,2.7vw,2.6rem)] max-w-[24ch]">
+          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,2.7vw,3.1rem)] xl:text-[clamp(1.4rem,2.5vw,3.1rem)] max-w-[24ch] xl:pl-2 xl:pt-3">
             <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
               {site.statement}
             </ScrambledText>

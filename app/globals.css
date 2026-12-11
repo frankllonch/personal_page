@@ -217,6 +217,10 @@ a.box:focus-visible .box-arrow {
   flex: none;
   margin-left: 0;
 }
+/* In the three-column layout the head is as tall as the facts column beside it. */
+@media (min-width: 80rem) {
+  .face { width: clamp(22rem, 31vw, 36rem); }
+}
 .face canvas {
   display: block;
   width: 100%;
