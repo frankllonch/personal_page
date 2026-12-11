@@ -61,7 +61,7 @@ export interface MindmapBlock extends BlockBase {
 /** A component written for one project. Register it in `components/detail/blocks.tsx`. */
 export interface CustomBlock extends BlockBase {
   type: "custom";
-  component: "review-demo" | "tariff-flow" | "tariff-demo" | "lever-explorer" | "reef-gap" | "effects-grid" | "whalfred-map" | "whalfred-chat" | "whalfred-talk";
+  component: "review-demo" | "agent-shift" | "tariff-flow" | "tariff-demo" | "lever-explorer" | "reef-gap" | "effects-grid" | "whalfred-map" | "whalfred-chat" | "whalfred-talk";
 }
 
 export type Block = StatsBlock | PipelineBlock | LayersBlock | MindmapBlock | CustomBlock;

@@ -10,11 +10,11 @@ export const tariffToErp: ProjectDetail = {
   accent: "#C8FF3D",
   kicker: "Case study  ·  2025 — 2026  ·  Client work",
   pitch:
-    "Every year each supplier sends a new price list, and every one looks different. This tool reads them all, matches 15,000 price lines by exact rules, asks a person only when it is not sure, and writes the result to the ERP with an undo button.",
+    "Every year each supplier sends a new price list, and every one looks different. An AI agent writes a reader for each new layout and fixes it on its own. Plain code runs that reader, matches 15,000 price lines by exact rules, asks a person when it is not sure, and writes to the ERP with an undo button. The agent never decides a price.",
   facts: [
     { label: "For", value: "A retailer with 15,000 supplier prices in Odoo" },
     { label: "Reads", value: "PDF, Excel, CSV and price grids" },
-    { label: "Built with", value: "Python, Odoo API, Claude" },
+    { label: "Built with", value: "Python, Odoo API, Claude agents" },
     { label: "Role", value: "Design and build, end to end" },
   ],
   blocks: [
@@ -27,6 +27,12 @@ export const tariffToErp: ProjectDetail = {
         { value: "92%", label: "Best supplier, matched with no human" },
         { value: "0", label: "Prices decided by an AI" },
       ],
+    },
+    {
+      type: "custom",
+      component: "agent-shift",
+      title: "Why the agent writes recipes, not prices",
+      note: "The decision the whole project turns on. Switch between the two versions.",
     },
     {
       type: "pipeline",
@@ -42,7 +48,8 @@ export const tariffToErp: ProjectDetail = {
           line: "Any format in",
           points: [
             "Each supplier has a reading profile: where the table is, which column is the price.",
-            "A new format? Claude drafts the profile. A draft can never write a price.",
+            "A new format? An agent writes a recipe for it: a short reader that points at the cell where each price is printed.",
+            "The recipe runs locked away, and the tool reads every price from the cell itself. A recipe can never write a price.",
           ],
         },
         {
@@ -111,10 +118,11 @@ export const tariffToErp: ProjectDetail = {
       note: "Drag to turn it.",
       layers: [
         { label: "Price lists", note: "Whatever the supplier sends, as it arrives.", pattern: "grid" },
-        { label: "Reading profiles", note: "One small file per supplier says how to read theirs.", pattern: "rows" },
+        { label: "Agent workshop", note: "Where Claude writes, tests and repairs a recipe for a new layout. Sandboxed.", pattern: "cross" },
+        { label: "Reading profiles", note: "One small file per supplier, and the checked recipe that reads theirs.", pattern: "rows" },
         { label: "Matching engine", note: "Exact rules, the same answer every time.", pattern: "dots" },
         { label: "Safety gates", note: "Checks before, a rehearsal during, a journal after.", pattern: "diag" },
-        { label: "Step screens", note: "Six screens, one action each, for a non-technical user.", pattern: "cross" },
+        { label: "Step screens", note: "Six screens, one action each, for a non-technical user.", pattern: "grid" },
         { label: "ERP", note: "Odoo, updated through its API.", pattern: "solid" },
       ],
     },
@@ -127,7 +135,7 @@ export const tariffToErp: ProjectDetail = {
         { label: "Matches", leaves: ["Product code", "Number range", "Design name", "Colour and width"] },
         { label: "Decides", leaves: ["Approve", "Ask a person", "No change", "Block"] },
         { label: "Protects", leaves: ["File checks", "Dry run", "Write journal", "One click undo"] },
-        { label: "Uses AI for", leaves: ["Drafting a reading", "Re-reading a changed format", "Never a price"] },
+        { label: "Agent does", leaves: ["Writes a recipe per layout", "Tests and fixes it alone", "Adapts it next year", "Never a price"] },
         { label: "Writes", leaves: ["Purchase price", "Discount", "Retail price", "Start and end dates"] },
       ],
     },

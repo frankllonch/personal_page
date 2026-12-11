@@ -4,6 +4,7 @@ import Pipeline from "@/components/detail/pipeline";
 import Layers from "@/components/detail/layers";
 import Mindmap from "@/components/detail/mindmap";
 import ReviewDemo from "@/components/detail/review-demo";
+import AgentShift from "@/components/detail/agent-shift";
 import TariffFlow from "@/components/detail/tariff-flow";
 import TariffDemo from "@/components/detail/tariff-demo";
 import LeverExplorer, { ReefGap } from "@/components/detail/lever-explorer";
@@ -16,6 +17,7 @@ import type { Block, CustomBlock } from "@/lib/details/types";
 /** Components written for a single project, by the name its data uses. */
 const CUSTOM: Record<CustomBlock["component"], ComponentType> = {
   "review-demo": ReviewDemo,
+  "agent-shift": AgentShift,
   "tariff-flow": TariffFlow,
   "tariff-demo": TariffDemo,
   "lever-explorer": LeverExplorer,

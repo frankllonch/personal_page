@@ -21,7 +21,7 @@ export const projects: readonly Project[] = [
     kind: "client",
     title: "Tariff to ERP",
     description:
-      "Suppliers send price lists in every format. This reads them, matches 15,000 lines by exact rules, and updates the ERP with an undo button.",
+      "Suppliers send price lists in every format. An AI agent writes a reader for each new one, then plain code matches 15,000 lines by exact rules and updates the ERP. No price ever comes from the model.",
     link: "https://github.com/frankllonch/tables-parser-app-frontend",
     year: "2025",
     tags: ["Python", "Odoo", "Claude"],
