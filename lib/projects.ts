@@ -54,9 +54,9 @@ export const projects: readonly Project[] = [
     kind: "personal",
     title: "Whalfred",
     description:
-      "A reminders assistant that lives in WhatsApp. Text it like a friend, \"call the dentist tomorrow at 9\", and it texts you back on time.",
-    link: "https://whalfred.com",
-    year: "2022 — 2024",
+      "A reminders assistant that lived in WhatsApp. Text it like a friend, \"call the dentist tomorrow at 9\", and it texted you back on time. Closed for now.",
+    link: "/projects/whalfred",
+    year: "2024 — 2025",
     tags: ["Django", "WhatsApp", "OpenAI"],
     status: "new",
   },

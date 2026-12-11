@@ -10,6 +10,7 @@ import LeverExplorer, { ReefGap } from "@/components/detail/lever-explorer";
 import EffectsGrid from "@/components/detail/effects";
 import WhalfredMap from "@/components/detail/whalfred-map";
 import WhalfredChat from "@/components/detail/whalfred-chat";
+import WhalfredTalk from "@/components/detail/whalfred-talk";
 import type { Block, CustomBlock } from "@/lib/details/types";
 
 /** Components written for a single project, by the name its data uses. */
@@ -22,6 +23,7 @@ const CUSTOM: Record<CustomBlock["component"], ComponentType> = {
   "effects-grid": EffectsGrid,
   "whalfred-map": WhalfredMap,
   "whalfred-chat": WhalfredChat,
+  "whalfred-talk": WhalfredTalk,
 };
 
 function body(block: Exclude<Block, { type: "stats" }>) {

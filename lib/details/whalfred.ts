@@ -1,7 +1,7 @@
 import type { ProjectDetail } from "./types";
 
 /**
- * Whalfred, the reminders assistant that lives in WhatsApp. A team project
+ * Whalfred, the reminders assistant that lived in WhatsApp (2024 to 2025, closed for now). A team project
  * (the repo is private and not Frank's), so the page describes how it works
  * and claims no numbers about users. The run in the pipeline is a simulation.
  */
@@ -9,14 +9,14 @@ export const whalfred: ProjectDetail = {
   slug: "whalfred",
   title: "Whalfred",
   accent: "#25D366",
-  kicker: "Case study  ·  2022 — 2024  ·  Team project",
+  kicker: "Case study  ·  2024 — 2025  ·  Team project  ·  Closed for now",
   pitch:
-    "A reminders assistant that lives in WhatsApp. You text it the way you would text a friend, \"call the dentist tomorrow at 9\", and at that time it texts you back. No app to install, nothing new to learn.",
+    "A reminders assistant that lived in WhatsApp. You texted it the way you would text a friend, \"call the dentist tomorrow at 9\", and at that time it texted you back. No app to install, nothing new to learn. We closed it in 2025; this is how it worked.",
   facts: [
     { label: "For", value: "Anyone who already lives in WhatsApp" },
     { label: "Speaks", value: "Plain language in, three buttons out" },
     { label: "Built with", value: "Django, Postgres, OpenAI, Nuxt" },
-    { label: "Lives at", value: "whalfred.com", href: "https://whalfred.com" },
+    { label: "Status", value: "Closed for now" },
   ],
   blocks: [
     {
@@ -138,6 +138,12 @@ export const whalfred: ProjectDetail = {
         { label: "Charges with", leaves: ["A free plan with a cap", "Stripe subscription", "Customer portal", "Webhooks to the plan"] },
         { label: "Runs on", leaves: ["Docker", "Google Cloud Run", "Cloud SQL", "Sentry for errors"] },
       ],
+    },
+    {
+      type: "custom",
+      component: "whalfred-talk",
+      title: "Try it yourself!",
+      note: "Scripted. The steps under Behind it are what the real backend does.",
     },
   ],
   ask: "Have an idea that should live inside a chat instead of one more app? That is the kind of problem I like.",
