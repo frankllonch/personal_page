@@ -11,6 +11,7 @@ export default function Section({
   title,
   aside,
   collapsible,
+  open,
   children,
 }: {
   id: string;
@@ -18,6 +19,8 @@ export default function Section({
   title: string;
   aside?: string;
   collapsible?: boolean;
+  /** With `collapsible`: start unfolded. */
+  open?: boolean;
   children: ReactNode;
 }) {
   const heading = (
@@ -32,7 +35,7 @@ export default function Section({
   if (collapsible) {
     return (
       <section id={id} className="rule pt-3 pb-5 has-[details[open]]:pb-14 sm:has-[details[open]]:pb-20 scroll-mt-12">
-        <details className="section-fold">
+        <details className="section-fold" open={open}>
           <summary className="flex items-baseline justify-between gap-6 cursor-pointer list-none">
             {heading}
             <span className="flex items-baseline gap-4 label soft text-right">

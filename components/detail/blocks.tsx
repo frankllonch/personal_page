@@ -43,9 +43,11 @@ function body(block: Exclude<Block, { type: "stats" }>) {
   }
 }
 
-/** A detail page's blocks, in order. Stats sit bare; the rest get a numbered section, folded shut until opened. */
+/** A detail page's blocks, in order. Stats sit bare; the rest get a numbered section, folded shut until opened (unless it is the only one). */
 export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
   let number = 0;
+  // A page with a single section opens it: folding the only thing there is hides the page.
+  const single = blocks.filter((b) => b.type !== "stats").length === 1;
   return blocks.map((block, i) => {
     if (block.type === "stats") {
       return (
@@ -61,7 +63,7 @@ export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
     }
     number += 1;
     return (
-      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note} collapsible>
+      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note} collapsible open={single}>
         {body(block)}
       </Section>
     );
