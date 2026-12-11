@@ -60,6 +60,11 @@ def ramp(width):
 low = np.clip((gy-P[2, 1])/(P[14, 1]-P[2, 1]), 0, 1); low = low*low*(3-2*low)
 w = ramp(0.16)*(1-low) + ramp(0.03)*low
 zf = np.nan_to_num(zf)
+# A nose seen dead-on in a passport photo comes out too proud once it is lit
+# from the side. Split the relief into its broad shape and what sticks out of
+# it, and take a third off whatever sticks out.
+broad = cv2.GaussianBlur(zf, (0, 0), face_w*0.11)
+zf = broad + np.where(zf > broad, 0.62, 1.0)*(zf-broad)
 FRONT = 0.92
 # landmarks measure depth from the middle of the head; lift them so the cheeks meet the base
 ring = (din > 2) & (din < 8) & (gy < P[2, 1])

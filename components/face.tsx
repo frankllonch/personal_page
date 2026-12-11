@@ -24,8 +24,8 @@ varying vec3 vN; varying vec2 vUv; varying float vY;
 void main() {
   vec3 p = uRot * (aPos - vec3(0.0, 0.0, 0.05));
   vN = uRot * aNor; vUv = aUv; vY = p.y;
-  float w = 4.2 - p.z;                               // the camera, 4.2 face-widths away
-  gl_Position = vec4(p.x * 3.2 / uAspect, (p.y - 0.1) * 3.2, -p.z * 0.2 * w, w);
+  float w = 7.0 - p.z;                               // the camera, seven face-widths away: a long lens, kind to noses
+  gl_Position = vec4(p.x * 5.3 / uAspect, (p.y - 0.1) * 5.3, -p.z * 0.2 * w, w);
 }`;
 
 const FRAG = `
@@ -36,7 +36,8 @@ void main() {
   vec3 n = normalize(vN);
   float d = max(dot(n, normalize(vec3(0.35, 0.45, 0.82))), 0.0);   // key light, up and to the right
   float rim = pow(1.0 - max(n.z, 0.0), 3.0) * 0.22;
-  vec3 c = texture2D(uTex, vUv).rgb * (0.55 + 0.6 * d) + vec3(0.9, 0.95, 1.0) * rim;
+  float fill = max(-n.y, 0.0) * 0.4;                               // light from below, so the ledge under the jaw is not a black line
+  vec3 c = texture2D(uTex, vUv).rgb * (0.55 + 0.6 * d + fill) + vec3(0.9, 0.95, 1.0) * rim;
   float a = smoothstep(uFloor, uFloor + 0.34, vY);                 // the bust fades out at the bottom
   gl_FragColor = vec4(c * a, a);
 }`;
