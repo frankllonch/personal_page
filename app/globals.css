@@ -211,7 +211,7 @@ a.box:focus-visible .box-arrow {
 /* The head at the top of the page (components/face.tsx), a WebGL canvas that
    fades in once the model is drawn. */
 .face {
-  width: clamp(16rem, 36vw, 32rem);
+  width: clamp(11rem, 25vw, 22.5rem);
   max-width: 100%;
   aspect-ratio: 9 / 11;
   margin-inline: auto;

@@ -22,6 +22,12 @@ img = cv2.imread('/tmp/model/src/photo.jpg')
 alpha = cv2.imread('/tmp/model/seg/photo.png', cv2.IMREAD_UNCHANGED)[..., 3]
 lm = np.array(list(json.load(open('/tmp/face/pose_photo.json')).values())[0]['lm'])
 P = np.c_[lm[:, 0]*W, lm[:, 1]*H, -lm[:, 2]*W]          # px, z toward the viewer
+# In the photo the head leans back a little and turns a hair to one side, which
+# the landmarks record faithfully as a receding chin. Square it up: level the
+# two cheeks (234, 454) and take out the tilt the landmarker itself reports.
+M = np.array(list(json.load(open('/tmp/face/pose_photo.json')).values())[0]['M'])
+P[:, 2] += M[2][1]*(P[:, 1]-P[:, 1].mean())
+P[:, 2] += (P[234, 2]-P[454, 2])/(P[454, 0]-P[234, 0])*(P[:, 0]-P[:, 0].mean())
 
 OVAL = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109]
 
@@ -47,14 +53,26 @@ gy, gx = np.mgrid[0:H, 0:W]
 zf = griddata(P[:, :2], P[:, 2], (gx, gy), method='linear')
 oval = np.zeros((H, W), np.uint8); cv2.fillPoly(oval, [P[OVAL, :2].astype(np.int32)], 1)
 din = cv2.distanceTransform(oval, cv2.DIST_L2, 5)
-w = np.clip(din/(face_w*0.16), 0, 1); w = w*w*(3-2*w)
+def ramp(width):
+    r = np.clip(din/(face_w*width), 0, 1); return r*r*(3-2*r)
+# The face melts into the head over a wide band at the forehead and temples, but
+# along the jaw it must stop dead: a chin is a ledge over the neck, not a slope.
+low = np.clip((gy-P[2, 1])/(P[14, 1]-P[2, 1]), 0, 1); low = low*low*(3-2*low)
+w = ramp(0.16)*(1-low) + ramp(0.03)*low
 zf = np.nan_to_num(zf)
 FRONT = 0.92
 # landmarks measure depth from the middle of the head; lift them so the cheeks meet the base
-ring = (din > 2) & (din < 8)
+ring = (din > 2) & (din < 8) & (gy < P[2, 1])
 off = np.median((z0*FRONT - zf)[ring])
-print('R', R, 'face_w', face_w, 'offset', off, 'nose z', zf.max()+off, 'base max', z0.max()*FRONT)
-zfront = (1-w)*z0*FRONT + w*(zf+off)
+# the neck sits well behind the chin, and the chest comes forward again
+jaw = cv2.GaussianBlur(oval.astype(np.float32), (0, 0), 3)
+below = np.clip((gy-P[14, 1])/(face_w*0.12), 0, 1)*(1-jaw)                   # under the mouth line, outside the face
+chest = np.clip((gy-(P[152, 1]+face_w*0.45))/(face_w*0.45), 0, 1)
+neck = 1 - below*(0.5 - 0.22*chest)
+neck = cv2.GaussianBlur(neck.astype(np.float32), (0, 0), 5)
+zbase = z0*FRONT*neck
+print('R', R, 'face_w', face_w, 'offset', off, 'nose z', zf.max()+off, 'chin z', P[152, 2]+off, 'neck z', zbase[int(P[152, 1]+face_w*0.2), int(P[152, 0])])
+zfront = (1-w)*zbase + w*(zf+off)
 zfront = cv2.GaussianBlur(zfront, (0, 0), 1.5)
 zback = -z0*1.12
 np.save('/tmp/model/out/zfront.npy', zfront)
@@ -116,6 +134,16 @@ def padout(x, m, r=4):
     _, ii = ndi.distance_transform_edt(1-core, return_indices=True)
     return x[ii[0], ii[1]]
 m_full = (alpha > 140).astype(np.uint8)
+# The print has a hard dark line drawn under the jaw. Paint it out: anything in a
+# band along the jaw that is clearly darker than its surroundings.
+JAW = [288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58]
+band = np.zeros((H, W), np.uint8)
+cv2.polylines(band, [(P[JAW, :2]+[0, 8]).astype(np.int32)], False, 1, 56)
+grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
+line = ((cv2.medianBlur(img, 31)[..., 1].astype(np.float32) - grey) > 22) & (band > 0)
+line = cv2.dilate(line.astype(np.uint8), np.ones((5, 5), np.uint8))
+cv2.imwrite('/tmp/model/out/line.png', line*255)
+img = cv2.inpaint(img, line, 7, cv2.INPAINT_TELEA)
 tex = padout(game(img), m_full, 6)
 back = cv2.inpaint(tex, cv2.dilate(oval, np.ones((41, 41), np.uint8)), 9, cv2.INPAINT_TELEA)
 hair = np.median(tex[(gy < P[10, 1]-25) & (mask > 0) & (d > 20)], axis=0)

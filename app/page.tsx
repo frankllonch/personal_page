@@ -18,10 +18,10 @@ export default function Home() {
   return (
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
       {/* FACE AND FACTS */}
-      <section className="pt-10 sm:pt-16 pb-14 sm:pb-20">
+      <section className="pt-2 sm:pt-4 pb-14 sm:pb-20">
         <h1 className="sr-only">{site.name}</h1>
         <Face />
-        <dl className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+        <dl className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
           {site.facts.map((f) => (
             <div key={f.label} className="rule pt-2">
               <dt className="label soft">{f.label}</dt>
