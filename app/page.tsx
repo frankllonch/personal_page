@@ -18,40 +18,43 @@ export default function Home() {
   return (
     <main className="px-4 sm:px-6 lg:px-8 pt-12">
       {/* FACE AND FACTS */}
-      <section className="pt-2 sm:pt-4 pb-14 sm:pb-20">
-        <div className="flex flex-col md:flex-row md:items-center gap-x-10 lg:gap-x-16 gap-y-4">
+      <section className="pt-2 sm:pt-4 pb-10 sm:pb-14">
+        {/* Wide screens: head, statement, facts in three columns. Narrower: head and statement, facts underneath. */}
+        <div className="grid items-center gap-x-10 xl:gap-x-12 gap-y-6 md:grid-cols-[auto_1fr] xl:grid-cols-[auto_1fr_minmax(17rem,22rem)]">
           <Face />
-          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,3vw,2.75rem)] max-w-[24ch]">
+          <h1 className="font-bold tracking-tight leading-[1.06] text-[clamp(1.4rem,2.7vw,2.6rem)] max-w-[24ch]">
             <ScrambledText radius={60} duration={0.6} speed={0.4} scrambleChars="*">
               {site.statement}
             </ScrambledText>
           </h1>
-        </div>
-        <dl className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-          {site.facts.map((f) => (
-            <div key={f.label} className="rule pt-2">
-              <dt className="label soft">{f.label}</dt>
-              <dd className="mt-1 text-[15px] leading-snug">{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-          <div className="rule pt-2 col-span-2 lg:col-span-3">
-            <dt className="label soft">Skills</dt>
-            <dd className="mt-1 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-snug">
-              {site.skills.map((g) => (
-                <p key={g.label}>
-                  <span className="soft">{g.label}: </span>
-                  {g.items.join(" · ")}
-                </p>
+          <div className="md:col-span-2 xl:col-span-1">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-2 gap-x-6 gap-y-5">
+              {site.facts.map((f) => (
+                <div key={f.label} className="rule pt-2">
+                  <dt className="label soft">{f.label}</dt>
+                  <dd className="mt-1 text-[15px] xl:text-[14px] leading-snug">{f.value}</dd>
+                </div>
               ))}
-            </dd>
+            </dl>
+            <dl className="mt-5 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-1 gap-x-6 gap-y-5">
+              <div className="rule pt-2 col-span-2 lg:col-span-3 xl:col-span-1">
+                <dt className="label soft">Skills</dt>
+                <dd className="mt-1 grid sm:grid-cols-2 xl:grid-cols-1 gap-x-6 gap-y-2 text-[15px] xl:text-[14px] leading-snug">
+                  {site.skills.map((g) => (
+                    <p key={g.label}>
+                      <span className="soft">{g.label}: </span>
+                      {g.items.join(" · ")}
+                    </p>
+                  ))}
+                </dd>
+              </div>
+              <div className="rule pt-2 col-span-2 lg:col-span-1">
+                <dt className="label soft">Languages</dt>
+                <dd className="mt-1 text-[15px] xl:text-[14px] leading-snug">{site.languages.join(" · ")}</dd>
+              </div>
+            </dl>
           </div>
-          <div className="rule pt-2 col-span-2 lg:col-span-1">
-            <dt className="label soft">Languages</dt>
-            <dd className="mt-1 text-[15px] leading-snug">{site.languages.join(" · ")}</dd>
-          </div>
-        </dl>
+        </div>
       </section>
 
       {/* PROJECTS */}

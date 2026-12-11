@@ -52,7 +52,7 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 
 ### Components
 
-- `app/page.tsx` — the single page: the head with the statement beside it, the facts, Projects, Experience, Education, Contact
+- `app/page.tsx` — the single page: the head, the statement and the facts and skills side by side in three columns (from 1280px; below that the facts go under the head and statement), Projects, Experience, Education, Contact
 - `components/face.tsx` — the head at the top left, with `site.statement` to its right (under it on a phone): a real 3D model drawn with hand-written WebGL, no library. It turns toward the cursor (yaw up to about 65°, a little pitch), turns as the page scrolls (all that touch gets) and sways when idle; drawn once and still under reduced motion. `public/head/head.bin` is the mesh (about 17,000 vertices, 420 KB), `public/head/skin.webp` its texture (four panels: front, back, left, right). Both come from `scripts/build-head.py`: a front photo is the main reference (outline, face relief from landmarks, skin of everything facing front), a phone video of the head turning gives the side profile's depth and the skin of the sides. The back of the head is a guess, which is why the turn stops short of it
 - `components/section.tsx` — numbered section header on a hairline
 - `components/project-box.tsx`, `components/entry-box.tsx` — boxes in the hairline grid; hover inverts them
