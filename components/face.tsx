@@ -8,11 +8,12 @@ import { onIntroDone } from "@/lib/intro";
  * of WebGL below and no library. It turns toward the cursor, turns away as the
  * page scrolls, and sways a little when left alone.
  *
- * The model is built from one passport photo (see CLAUDE.md): the face's relief
- * comes from face landmarks, the rest of the head is the photo's outline
- * inflated, and the photo, repainted flat like a game texture, is its skin.
- * public/head/head.bin holds the mesh, public/head/skin.webp the texture
- * (front on the left half, back of the head on the right).
+ * The model is built by scripts/build-head.py (see CLAUDE.md): a stack of rings
+ * as wide as a front photo's outline and as deep as the side profile in a video
+ * of the head turning, with the face's relief from face landmarks on the front.
+ * Its skin is the photo where the surface faces front and four video frames on
+ * the sides, repainted flat like a game texture. public/head/head.bin holds the
+ * mesh, public/head/skin.webp the texture (four panels: front, back, left, right).
  *
  * Nothing is fetched before the intro loader has left. Under
  * prefers-reduced-motion the head is drawn once, facing front, and stays still.
@@ -42,7 +43,7 @@ void main() {
   gl_FragColor = vec4(c * a, a);
 }`;
 
-const MAX_YAW = 0.62; // radians; past this the flat ears give the trick away
+const MAX_YAW = 1.15; // radians; the sides are real, the back of the head is a guess and stays out of sight
 const MAX_PITCH = 0.22;
 
 export default function Face() {
