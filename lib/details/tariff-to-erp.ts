@@ -8,6 +8,7 @@ export const tariffToErp: ProjectDetail = {
   slug: "tariff-to-erp",
   title: "Tariff to ERP",
   accent: "#C8FF3D",
+  compact: true,
   kicker: "Case study  ·  2025 — 2026  ·  Client work",
   pitch:
     "Every year each supplier sends a new price list, and every one looks different. An AI agent writes a reader for each new layout and fixes it on its own. Plain code runs that reader, matches 15,000 price lines by exact rules, asks a person when it is not sure, and writes to the ERP with an undo button. The agent never decides a price.",

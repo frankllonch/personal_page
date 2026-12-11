@@ -44,7 +44,7 @@ function body(block: Exclude<Block, { type: "stats" }>) {
 }
 
 /** A detail page's blocks, in order. Stats sit bare; the rest get a numbered section. */
-export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
+export default function Blocks({ blocks, foldAll }: { blocks: readonly Block[]; foldAll?: boolean }) {
   let number = 0;
   return blocks.map((block, i) => {
     if (block.type === "stats") {
@@ -61,7 +61,7 @@ export default function Blocks({ blocks }: { blocks: readonly Block[] }) {
     }
     number += 1;
     return (
-      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note} collapsible={block.collapsible}>
+      <Section key={i} id={`part-${number}`} index={String(number).padStart(2, "0")} title={block.title} aside={block.note} collapsible={foldAll || block.collapsible}>
         {body(block)}
       </Section>
     );

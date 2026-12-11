@@ -31,7 +31,7 @@ export default function Section({
 
   if (collapsible) {
     return (
-      <section id={id} className="rule pt-3 pb-14 sm:pb-20 scroll-mt-12">
+      <section id={id} className="rule pt-3 pb-5 has-[details[open]]:pb-14 sm:has-[details[open]]:pb-20 scroll-mt-12">
         <details className="section-fold">
           <summary className="flex items-baseline justify-between gap-6 cursor-pointer list-none">
             {heading}
