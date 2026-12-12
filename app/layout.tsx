@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
-        {/* The white tshirt, put back on before the first paint so a returning visitor sees no flash of black. */}
+        {/* White is the default; the black tshirt, if that is what the visitor chose, goes back on before the first paint so there is no flash of white. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("tshirt")==="white")document.documentElement.dataset.theme="light"}catch(e){}`,
+            __html: `try{if(localStorage.getItem("tshirt")==="black")delete document.documentElement.dataset.theme}catch(e){}`,
           }}
         />
         {/* The first sprite gates the intro animation, so fetch it with the document. */}

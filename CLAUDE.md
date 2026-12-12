@@ -62,7 +62,7 @@ A project gets its own page at `/projects/<slug>` when a file in `lib/details/` 
 
 ### Style
 
-- Black page, white type, hairlines `rgba(255,255,255,.28)`; no rounded corners, shadows or blur
+- Two tshirts: white (light, the default since Dec 2026: `data-theme="light"` on `<html>`) and black (dark: the inks in `:root`, white type, hairlines `rgba(255,255,255,.28)`), switched in the top bar and kept in localStorage only when black; no rounded corners, shadows or blur
 - Inter, local (`public/fonts/inter`, 400/400i/700/800/900)
 - The gallery is a separate repo/site (frankllonch/gallery), deliberately not linked from here
 - Path alias `@/` maps to the repo root

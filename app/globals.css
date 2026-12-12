@@ -21,9 +21,9 @@
 }
 
 /*
- * The white tshirt. Black is the default and the only thing a first visit
- * sees; the toggle in the top bar (components/theme-toggle.tsx) sets
- * data-theme="light" on <html> and the two inks swap. Anything that sits on a
+ * The white tshirt. It is the default (since 2026-12-12): <html> is served with
+ * data-theme="light", and the toggle in the top bar (components/theme-toggle.tsx)
+ * removes it for the black tshirt, the inks below. Anything that sits on a
  * colour (an accent, a kind tag) keeps black type in both.
  */
 :root {

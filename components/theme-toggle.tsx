@@ -2,7 +2,7 @@
 
 import ScrambledText from "@/components/wierdtext";
 
-/** Where the choice is kept between visits. Black (dark) is the default and is never stored. */
+/** Where the choice is kept between visits. White (light) is the default and is never stored; only "black" is. */
 export const TSHIRT_KEY = "tshirt";
 
 /**
@@ -19,8 +19,8 @@ export default function ThemeToggle() {
     if (white) root.dataset.theme = "light";
     else delete root.dataset.theme;
     try {
-      if (white) localStorage.setItem(TSHIRT_KEY, "white");
-      else localStorage.removeItem(TSHIRT_KEY);
+      if (white) localStorage.removeItem(TSHIRT_KEY);
+      else localStorage.setItem(TSHIRT_KEY, "black");
     } catch {}
   };
 
