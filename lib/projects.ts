@@ -76,7 +76,7 @@ export const projects: readonly Project[] = [
     title: "Personal Gallery",
     description:
       "A personal project to create a new way to display my art and innovate in the art of portfolio making.",
-    link: "https://onlyfranks.space",
+    link: "https://onlyfranks.fun",
     year: "Ongoing",
     tags: ["Painting", "Animation"],
   },
