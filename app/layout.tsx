@@ -3,6 +3,7 @@ import "./globals.css";
 import Loader from "@/components/loader";
 import TopBar from "@/components/top-bar";
 import Face from "@/components/face";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Frank Llonch — Mathematical Engineer",
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         {/* The cursor, on every page. */}
         <Face />
+        <Analytics />
       </body>
     </html>
   );
